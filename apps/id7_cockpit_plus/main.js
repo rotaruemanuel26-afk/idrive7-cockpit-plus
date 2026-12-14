@@ -22,6 +22,7 @@ const { formatTemp, formatSpeed } = require('./units');
 
 // Vremea prin hotspot: wttr.in, actualizare la 15 minute
 let weatherText = '';
+const weatherBootAt = Date.now();
 let weatherAt = 0;
 function fetchWeather() {
     try {
@@ -218,6 +219,7 @@ function createBackgroundRuntime(bg) {
             const now = typeof nowMs === 'number' ? nowMs : Date.now();
             const telemetry = hub.snapshot(now);
             telemetry.weatherText = weatherText;
+            telemetry.greeting = (Date.now() - weatherBootAt < 20000) ? 'Salut, Emanuel!' : '';
             const units = hub.resolvedUnits();
             const profile = profileEval.evaluate(telemetry, settings.values, units, now);
             const efficiency = effTracker.update({
