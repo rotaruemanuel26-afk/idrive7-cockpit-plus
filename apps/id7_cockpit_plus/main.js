@@ -19,6 +19,25 @@ const { VehicleProfile } = require('./vehicle_profile');
 const { OverlayRenderer } = require('./overlay_renderer');
 const { formatTemp, formatSpeed } = require('./units');
 
+
+// Vremea prin hotspot: wttr.in, actualizare la 15 minute
+let weatherText = '';
+let weatherAt = 0;
+function fetchWeather() {
+    try {
+        const https = require('https');
+        const req = https.get('https://wttr.in/Dragomiresti-Vale?format=%C+%t+%w', (res) => {
+            let data = '';
+            res.on('data', (c) => { data += c; });
+            res.on('end', () => { if (data && data.length < 80) weatherText = data.trim(); });
+        });
+        req.on('error', () => {});
+        req.setTimeout(8000, () => { try { req.abort(); } catch (e) {} });
+    } catch (e) {}
+}
+fetchWeather();
+setInterval(fetchWeather, 15 * 60 * 1000);
+
 function asciiOnly(str) {
     const out = tr(String(str == null ? '' : str));
     if (getLanguage() === 'en') {
@@ -198,6 +217,7 @@ function createBackgroundRuntime(bg) {
         computeModel(nowMs) {
             const now = typeof nowMs === 'number' ? nowMs : Date.now();
             const telemetry = hub.snapshot(now);
+            telemetry.weatherText = weatherText;
             const units = hub.resolvedUnits();
             const profile = profileEval.evaluate(telemetry, settings.values, units, now);
             const efficiency = effTracker.update({
