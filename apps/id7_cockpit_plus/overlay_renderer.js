@@ -255,7 +255,7 @@ const GEAR_BADGE_BASE = { x: 460, y: 472, w: 76, h: 40 };
 // Top-center 5AU camera pocket iOS turn card (stock OEM KOMBI4 already renders bottom lane bar)
 const TURN_CARD_BASE = { x: 760, y: 18, w: 400, h: 96 };
 // Bottom-center iOS arrival ETA capsule (lifted +20px to clear parked 'Total ... km' odometer row)
-const ETA_PILL_BASE = { x: 760, y: 628, w: 400, h: 46 };
+const ETA_PILL_BASE = { x: 560, y: 612, w: 800, h: 62 }; // Emanuel Cluster: bară sosire mare
 
 // Strictly y=100..200 (<= 202 Assisted Driving / ACC set-speed & green car keep-out)
 const HUD_BASE = { x: 136, y: 100, w: 268, h: 100 };
@@ -272,7 +272,7 @@ const MAP_LEFT_RECT = { x: 186, y: 380, w: 182, h: 68 };
 const MAP_RIGHT_RECT = { x: 680, y: 374, w: 228, h: 74 };
 // Slot 0x100 (1088x480) Pure Native mode navigation cards (centered at x=544, contend: false)
 const MAP_TURN_CARD_BASE = { x: 354, y: 12, w: 380, h: 90 };
-const MAP_ETA_PILL_BASE = { x: 364, y: 422, w: 360, h: 44 };
+const MAP_ETA_PILL_BASE = { x: 264, y: 408, w: 560, h: 58 }; // Emanuel Cluster
 
 const CLUSTER_LAYER_NAMES = ['below_speed', 'gear_d', 'brake_rail', 'corner_left', 'corner_right'];
 const PANEL_ALL_LAYERS = [
@@ -1578,7 +1578,7 @@ class OverlayRenderer {
         const turnCardPlate = resolvePlateStyle(s.turnCardPlate, 'glass_light');
         const etaPillPlate = resolvePlateStyle(s.etaPillPlate, 'glass_light');
         const cornerRightMode = resolveCornerRightMode(s.cornerRightDisplay, profile, t, hvSocGaugeEnabled);
-        const rightWidgetMode = s.rightWidgetMode || (((s.widgetMedia !== false ? 'M' : '') + (s.widgetTrip !== false ? 'T' : '') + (s.widgetTpms ? 'P' : '')) || 'off');
+        const rightWidgetMode = s.rightWidgetMode || (((s.widgetMedia === true ? 'M' : '') + (s.widgetTrip !== false ? 'T' : '') + (s.widgetTpms ? 'P' : '')) || 'off');
         const hudHeadwayMode = s.hudHeadway || 'full';
         const hudLine1 = s.hudLine1 || 'off';
         const hudLine2 = s.hudLine2 || 'off';
