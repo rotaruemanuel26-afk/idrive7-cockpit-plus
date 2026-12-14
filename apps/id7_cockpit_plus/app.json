@@ -2206,8 +2206,8 @@
     }
   },
   "requires": {
-    "cluster-render": "2.9.11",
-    "waze-on-cluster": "2.9.8",
-    "cockpit-fullview": "1.1.0"
+    "cluster-render": "0.0.1",
+    "waze-on-cluster": "0.0.1",
+    "cockpit-fullview": "0.0.1"
   }
 }
