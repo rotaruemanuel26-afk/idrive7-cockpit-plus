@@ -4,8 +4,8 @@
     {
       "id": "cockpit-fullview",
       "kind": "tool",
-      "title": "Cockpit+ FullView Companion",
-      "description": "Keeps legacy waze-on-cluster 2.x forks in pure FullView mode without overlapping C++ pods cleanly and reversibly",
+      "title": "FullView Companion",
+      "description": "Activeaza harta Waze pe tot bordul, fara suprapuneri.",
       "version": "1.1.2",
       "mguHmi": [
         "ID7"
