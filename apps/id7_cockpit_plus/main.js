@@ -30,7 +30,7 @@ function fetchWeather() {
         const req = https.get('https://wttr.in/Dragomiresti-Vale?format=%C+%t+%w', (res) => {
             let data = '';
             res.on('data', (c) => { data += c; });
-            res.on('end', () => { if (data && data.length < 80) weatherText = data.trim(); });
+            res.on('end', () => { if (data && data.length < 80) weatherText = data.trim().replace('Cloudy','Innorat').replace('Clear','Senin').replace('Sunny','Insorit').replace('Rain','Ploaie').replace('Snow','Ninsoare').replace('Fog','Ceata').replace(/[^\x20-\x7e]/g,''); });
         });
         req.on('error', () => {});
         req.setTimeout(8000, () => { try { req.abort(); } catch (e) {} });
