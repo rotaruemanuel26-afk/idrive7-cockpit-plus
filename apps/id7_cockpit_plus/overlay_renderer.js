@@ -1992,6 +1992,25 @@ class OverlayRenderer {
                 this._setVisible('eta_pill', false);
             }
 
+            // Emanuel Cluster: logo BMW M sus-centru (dungi M + M)
+            {
+                const lM = this._ensureOrLocal('m_logo', { target: 'panel', visible: true, z: 15, x: 900, y: 8, w: 120, h: 44 });
+                if (lM._renderedKey !== 'm1' || (this.cr && !lM.prevBuf)) {
+                    lM.cv.clear(COL.clear);
+                    const cols = [[81, 174, 214, 255], [28, 52, 120, 255], [227, 35, 24, 255]];
+                    for (let i = 0; i < 3; i++) {
+                        for (let y = 6; y < 38; y++) {
+                            const x0 = 8 + i * 13 + Math.round((38 - y) * 0.35);
+                            lM.cv.fillRect(x0, y, 10, 1, cols[i]);
+                        }
+                    }
+                    drawTextBoldShadow(lM.cv, 'M', 82, 34, 34, COL.white, { font: 'bold', align: 'center' });
+                    lM._renderedKey = 'm1';
+                }
+                this._setVisible('m_logo', true);
+                this._upload('m_logo');
+            }
+
             // 1b. Zone 2: Shift Position — freely movable gear_badge in below_speed mode, or GEAR_WIN-safe next_to_d
             const showGearDigit = !autoSafeBottom && gearDisplay === 'next_to_d' && inNormalD;
             if (showGearDigit) {
