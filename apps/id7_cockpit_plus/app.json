@@ -26,11 +26,12 @@
   "repoLink": "github.com/Hyperionism/idrive7-cockpit-plus",
   "loggingId": "OA7C",
   "iconGlyph": "id7_cockpit_plus",
-  "mguHmi": ["ID7"],
+  "mguHmi": [
+    "ID7"
+  ],
   "requires": {
     "cluster-render": "2.9.11",
-    "waze-on-cluster": "2.9.8",
-    "cockpit-fullview": "1.1.0"
+    "waze-on-cluster": "2.9.8"
   },
   "signals": {
     "de.bmw.infotainment.vehicle.CDS": {
