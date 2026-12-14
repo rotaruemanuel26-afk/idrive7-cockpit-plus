@@ -653,7 +653,7 @@
       "key": "widgetMedia",
       "label": "Widget dreapta: media",
       "type": "bool",
-      "default": false
+      "default": true
     },
     {
       "key": "mediaBackdrop",
