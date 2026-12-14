@@ -1995,7 +1995,7 @@ class OverlayRenderer {
             // Emanuel Cluster: logo BMW M sus-centru (dungi M + M)
             {
                 const lM = this._ensureOrLocal('m_logo', { target: 'panel', visible: true, z: 15, x: 830, y: 2, w: 260, h: 86 });
-                if (lM._renderedKey !== 'm3' || (this.cr && !lM.prevBuf)) {
+                if (lM._renderedKey !== 'm4-' + (t.driveMode || '') || (this.cr && !lM.prevBuf)) {
                     lM.cv.clear(COL.clear);
                     lM.cv.fillRect(40, 48, 180, 36, [0, 0, 0, 255]);
                     const cols = [[81, 174, 214, 255], [28, 52, 120, 255], [227, 35, 24, 255]];
@@ -2006,7 +2006,8 @@ class OverlayRenderer {
                         }
                     }
                     drawTextBoldShadow(lM.cv, 'M', 112, 42, 44, COL.white, { font: 'bold', align: 'center' });
-                    lM._renderedKey = 'm3';
+                    if (t.driveMode === 'sport') drawTextBoldShadow(lM.cv, 'SPORT', 130, 78, 30, [227, 35, 24, 255], { font: 'bold', align: 'center' });
+                    lM._renderedKey = 'm4-' + (t.driveMode || '');
                 }
                 this._setVisible('m_logo', true);
                 this._upload('m_logo');
