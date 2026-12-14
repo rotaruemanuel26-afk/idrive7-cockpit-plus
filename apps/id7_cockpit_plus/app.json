@@ -292,7 +292,8 @@
           "BTN_DIAGNOSTIC",
           "Telemetrie si diagnostic"
         ]
-      ]
+      ],
+      "id": "MAIN"
     },
     {
       "name": "GENERAL",
@@ -317,7 +318,8 @@
           "Previzualizare alerte inteligente..."
         ],
         "demo"
-      ]
+      ],
+      "id": "GENERAL"
     },
     {
       "name": "UNITATI",
@@ -333,7 +335,8 @@
         "oilWarnC",
         "coolantWarnC",
         "gearboxWarnC"
-      ]
+      ],
+      "id": "UNITS"
     },
     {
       "name": "ALERTE",
@@ -386,7 +389,8 @@
           "ALERT_CLEAR",
           "Sterge previzualizarea"
         ]
-      ]
+      ],
+      "id": "ALERTS"
     },
     {
       "name": "BORD",
@@ -424,7 +428,8 @@
         "cornerRightDisplay",
         "hvSocGauge",
         "iceChargeBar"
-      ]
+      ],
+      "id": "CLUSTER"
     },
     {
       "name": "COCKPIT_NAV",
@@ -455,7 +460,8 @@
           "BTN_NAV_TO_POS",
           "Ajusteaza pozitiile widget-urilor (X/Y liber)..."
         ]
-      ]
+      ],
+      "id": "COCKPIT_NAV"
     },
     {
       "name": "LAYOUT_POS",
@@ -500,7 +506,8 @@
           "BTN_POS_RESET_ALL",
           "Reset All Widget Positions"
         ]
-      ]
+      ],
+      "id": "LAYOUT_POS"
     },
     {
       "name": "HUD",
@@ -518,7 +525,8 @@
           "BTN_HUD_TO_POS",
           "Ajusteaza pozitia HUD (X/Y liber)..."
         ]
-      ]
+      ],
+      "id": "HUD"
     },
     {
       "name": "DIAGNOSTIC",
@@ -591,7 +599,8 @@
           "DIAGNOSTIC_UDS",
           "Telemetrie auxiliara (doar citire)"
         ]
-      ]
+      ],
+      "id": "DIAG"
     }
   ],
   "settings": [
