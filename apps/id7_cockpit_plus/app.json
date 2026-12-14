@@ -29,10 +29,6 @@
   "mguHmi": [
     "ID7"
   ],
-  "requires": {
-    "cluster-render": "2.9.11",
-    "waze-on-cluster": "2.9.8"
-  },
   "signals": {
     "de.bmw.infotainment.vehicle.CDS": {
       "statusEngineSpeed2": "rs",
