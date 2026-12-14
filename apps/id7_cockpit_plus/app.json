@@ -22,8 +22,8 @@
     "- kit/fonts/{bold,gear,label,light,num}.json: Ubuntu Font Licence 1.0 (LICENSE-UbuntuFont.txt)",
     "- latin_auto.pack, kit/fonts/cjk.json & cjk_gothic.pack: Noto Sans & Noto Sans CJK (SC/JP/TC/KR), SIL Open Font License 1.1 (LICENSE-NotoSansCJK.txt)"
   ],
-  "repoTitle": "GitHub Repository",
-  "repoLink": "github.com/Hyperionism/idrive7-cockpit-plus",
+  "repoTitle": "Repository GitHub",
+  "repoLink": "github.com/rotaruemanuel26-afk/idrive7-cockpit-plus",
   "loggingId": "OA7C",
   "iconGlyph": "id7_cockpit_plus",
   "mguHmi": [
@@ -314,7 +314,7 @@
         [
           "button",
           "BTN_ALERTS_MENU",
-          "Preview smart alerts..."
+          "Previzualizare alerte inteligente..."
         ],
         "demo"
       ]
@@ -1930,7 +1930,7 @@
       "options": [
         [
           "auto",
-          "Auto (when off car)"
+          "Automat (în afara mașinii)"
         ],
         [
           "phev",
