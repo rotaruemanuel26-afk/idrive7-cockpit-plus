@@ -308,7 +308,7 @@
         [
           "button",
           "BTN_UNITS_MENU",
-          "Fine-tune units & oil threshold..."
+          "Reglaj fin unități și prag ulei..."
         ],
         "smartAlerts",
         [
@@ -1051,7 +1051,7 @@
       "options": [
         [
           "auto",
-          "Auto (follow car)"
+          "Automat (după mașină)"
         ],
         [
           "us",
@@ -1167,7 +1167,7 @@
       "options": [
         [
           "auto",
-          "Auto (detect BEV / PHEV / ICE)"
+          "Automat (detectează electric / hibrid / termic)"
         ],
         [
           "bev",
