@@ -15,7 +15,7 @@
     "Cockpit+ (id7_cockpit_plus) - GNU General Public License v3.0 (GPL-3.0, see LICENSE).",
     "Built upon chyiz/idrive7-cluster-plus (GPL-3.0) with Cockpit+ 5AU lane guidance, iOS turn card, ETA pill, and adjustable layout.",
     "",
-    "Bundled runtime dependencies retain their upstream licenses:",
+    "Dependentele incluse pastreaza licentele originale:",
     "- kit/*, redline_hud_nav.js, redline_nav.js: MIT License (cauliflowermossgrape/idrive7-apps)",
     "- cluster_render_client.js: MPL-2.0, Copyright (C) 2026 Robert Nisipeanu",
     "- jpeg_decoder.js (jpeg-js 0.4.4): Apache-2.0 / BSD-3-Clause",
@@ -145,11 +145,11 @@
       "DataPowerTrain2": "s"
     },
     "de.bmw.infotainment.misc.MDrive": {
-      "_optional": "S/M gearbox program detection",
+      "_optional": "Detectare program cutie S/M",
       "dataDisplayGearbox": "s"
     },
     "de.bmw.infrastructure.analytics.BasicDataSet": {
-      "_optional": "ZF8 transmission oil temperature and xDrive front/rear torque split",
+      "_optional": "Temperatura ulei cutie ZF8 si repartitie cuplu xDrive",
       "basicDataSet": "s"
     },
     "de.bmw.infrastructure.EnvironmentalInformation": {
@@ -170,7 +170,7 @@
       "timeDateUTC": "rs"
     },
     "de.bmw.infotainment.resetlogic.ResetLogic3": {
-      "_optional": "Car Status trip computer selection (Since start / refuel / charge / individual) and trip averages",
+      "_optional": "Selectie computer de bord si medii de calatorie",
       "_instances": "1",
       "bcDataAll": "rs"
     },
@@ -261,7 +261,7 @@
   },
   "screens": [
     {
-      "name": "MAIN",
+      "name": "PRINCIPAL",
       "kind": "menu",
       "title": "Cockpit+",
       "settings": false,
@@ -279,7 +279,7 @@
         ],
         [
           "tworow",
-          "TAB_CLUSTER",
+          "TAB_BORD",
           "Bord"
         ],
         [
@@ -289,7 +289,7 @@
         ],
         [
           "button",
-          "BTN_DIAG",
+          "BTN_DIAGNOSTIC",
           "Telemetrie si diagnostic"
         ]
       ]
@@ -307,20 +307,20 @@
         "unitSystem",
         [
           "button",
-          "BTN_UNITS_MENU",
+          "BTN_UNITATI_MENU",
           "Reglaj fin unitati si prag ulei..."
         ],
         "smartAlerts",
         [
           "button",
-          "BTN_ALERTS_MENU",
+          "BTN_ALERTE_MENU",
           "Previzualizare alerte inteligente..."
         ],
         "demo"
       ]
     },
     {
-      "name": "UNITS",
+      "name": "UNITATI",
       "kind": "menu",
       "title": "Unitati si praguri",
       "repoLink": false,
@@ -336,7 +336,7 @@
       ]
     },
     {
-      "name": "ALERTS",
+      "name": "ALERTE",
       "kind": "menu",
       "title": "Previzualizare alerte",
       "repoLink": false,
@@ -349,27 +349,27 @@
         [
           "button",
           "ALERT_TPMS_LOW",
-          "TPMS Low Pressure (Amber)"
+          "Presiune scazuta anvelopa (galben)"
         ],
         [
           "button",
           "ALERT_TPMS_CRIT",
-          "TPMS Critical Flat (Red)"
+          "Anvelopa pana critic (rosu)"
         ],
         [
           "button",
           "ALERT_TPMS_HOT",
-          "TPMS Hot Tire (Amber)"
+          "Anvelopa fierbinte (galben)"
         ],
         [
           "button",
           "ALERT_GBX_WARN",
-          "Gearbox Hot (Amber)"
+          "Cutie fierbinte (galben)"
         ],
         [
           "button",
           "ALERT_GBX_CRIT",
-          "Gearbox Critical (Red)"
+          "Cutie critic (rosu)"
         ],
         [
           "button",
@@ -389,7 +389,7 @@
       ]
     },
     {
-      "name": "CLUSTER",
+      "name": "BORD",
       "kind": "menu",
       "title": "Bord",
       "repoLink": false,
@@ -473,22 +473,22 @@
         [
           "button",
           "BTN_POS_LEFT",
-          "Move Left (-X)"
+          "Muta stanga (-X)"
         ],
         [
           "button",
           "BTN_POS_RIGHT",
-          "Move Right (+X)"
+          "Muta dreapta (+X)"
         ],
         [
           "button",
           "BTN_POS_UP",
-          "Move Up (-Y)"
+          "Muta sus (-Y)"
         ],
         [
           "button",
           "BTN_POS_DOWN",
-          "Move Down (+Y)"
+          "Muta jos (+Y)"
         ],
         [
           "button",
@@ -521,7 +521,7 @@
       ]
     },
     {
-      "name": "DIAG",
+      "name": "DIAGNOSTIC",
       "kind": "menu",
       "title": "Telemetrie si diagnostic",
       "repoLink": false,
@@ -538,58 +538,58 @@
         ],
         [
           "tworow",
-          "DIAG_RENDER",
+          "DIAGNOSTIC_RENDER",
           "Cluster & HUD Renderer"
         ],
         [
           "tworow",
-          "DIAG_NAV",
+          "DIAGNOSTIC_NAV",
           "HUD Navigation & Mini-Map Detector"
         ],
         [
           "tworow",
-          "DIAG_HEADWAY",
+          "DIAGNOSTIC_HEADWAY",
           "HUD Lead-Car Headway (GapVehicleAhead)"
         ],
         [
           "tworow",
-          "DIAG_MEDIA",
+          "DIAGNOSTIC_MEDIA",
           "Right Widget (Media & BC Button)"
         ],
         [
           "tworow",
-          "DIAG_CHARGING",
-          "Plug-In Charging & Finish Prognosis"
+          "DIAGNOSTIC_CHARGING",
+          "Incarcare plug-in si prognoza final"
         ],
         [
           "tworow",
-          "DIAG_BRAKE_ECU",
-          "Brake ECU (DSC 0x29 Hydraulic & Regen)"
+          "DIAGNOSTIC_BRAKE_ECU",
+          "Calculator frana (DSC, hidraulic si regenerare)"
         ],
         [
           "tworow",
-          "DIAG_POWERTRAIN",
-          "Powertrain & Instant Efficiency"
+          "DIAGNOSTIC_POWERTRAIN",
+          "Propulsie si eficienta instant"
         ],
         [
           "tworow",
-          "DIAG_BATTERY",
+          "DIAGNOSTIC_BATTERY",
           "HV Battery (Charge / Power / Temp)"
         ],
         [
           "tworow",
-          "DIAG_TEMPS",
+          "DIAGNOSTIC_TEMPS",
           "Temperaturi motor si cutie"
         ],
         [
           "tworow",
-          "DIAG_CHASSIS",
-          "Gearbox & Friction Brake"
+          "DIAGNOSTIC_CHASSIS",
+          "Cutie si frana mecanica"
         ],
         [
           "tworow",
-          "DIAG_UDS",
-          "Read-Only UDS & Aux Telemetry"
+          "DIAGNOSTIC_UDS",
+          "Telemetrie auxiliara (doar citire)"
         ]
       ]
     }
@@ -712,11 +712,11 @@
       "options": [
         [
           "full",
-          "Time + distance + closing speed"
+          "Timp + distanta + viteza apropiere"
         ],
         [
           "compact",
-          "Time + distance only"
+          "Doar timp + distanta"
         ],
         [
           "off",
@@ -741,7 +741,7 @@
         ],
         [
           "power_gear",
-          "Power / Boost + Gear"
+          "Putere / turbo + treapta"
         ],
         [
           "gear",
@@ -757,7 +757,7 @@
         ],
         [
           "headway",
-          "Lead-car headway"
+          "Distanta fata de masina din fata"
         ],
         [
           "temps",
@@ -782,7 +782,7 @@
         ],
         [
           "power_gear",
-          "Power / Boost + Gear"
+          "Putere / turbo + treapta"
         ],
         [
           "gear",
@@ -802,7 +802,7 @@
         ],
         [
           "headway",
-          "Lead-car headway"
+          "Distanta fata de masina din fata"
         ],
         [
           "temps",
@@ -843,7 +843,7 @@
         ],
         [
           "headway",
-          "Lead-car headway"
+          "Distanta fata de masina din fata"
         ],
         [
           "gear",
@@ -920,7 +920,7 @@
         ],
         [
           "oil_gbx",
-          "Oil + Gearbox oil"
+          "Ulei + ulei cutie"
         ],
         [
           "off",
@@ -986,7 +986,7 @@
         ],
         [
           "outline_only",
-          "Thin outline border only"
+          "Doar contur subtire"
         ]
       ]
     },
@@ -1003,7 +1003,7 @@
         ],
         [
           "next_to_d",
-          "Next to D (bottom bar)"
+          "Langa D (bara jos)"
         ],
         [
           "off",
@@ -1023,7 +1023,7 @@
         ],
         [
           "bar_only",
-          "Segments only"
+          "Doar segmente"
         ],
         [
           "off",
@@ -1171,15 +1171,15 @@
         ],
         [
           "bev",
-          "Pure Electric (i4 / iX / iX3 / BEV)"
+          "Electric pur (i4 / iX / iX3)"
         ],
         [
           "phev",
-          "Plug-in Hybrid (530e / 330e / 45e)"
+          "Hibrid plug-in (530e / 330e / 45e)"
         ],
         [
           "ice",
-          "Petrol / Diesel (ICE)"
+          "Benzina / Diesel (termic)"
         ]
       ]
     },
@@ -1358,7 +1358,7 @@
         ],
         [
           "140",
-          "1.4x (default)"
+          "1.4x (implicit)"
         ],
         [
           "150",
@@ -1375,7 +1375,7 @@
       "options": [
         [
           "standard",
-          "Standard 52 px (default)"
+          "Standard 52 px (implicit)"
         ],
         [
           "tight",
@@ -1383,7 +1383,7 @@
         ],
         [
           "wide",
-          "Soft 84 px (wider fade)"
+          "Moale 84 px (estompare lata)"
         ],
         [
           "custom",
@@ -1464,7 +1464,7 @@
         ],
         [
           "left",
-          "Left align (classic)"
+          "Aliniere stanga (clasic)"
         ]
       ]
     },
@@ -1529,7 +1529,7 @@
         ],
         [
           "outline_only",
-          "Thin outline border only"
+          "Doar contur subtire"
         ],
         [
           "none",
@@ -1588,7 +1588,7 @@
         ],
         [
           "outline_only",
-          "Thin outline border only"
+          "Doar contur subtire"
         ],
         [
           "none",
@@ -1625,7 +1625,7 @@
       "options": [
         [
           "0",
-          "True speed (+0, default)"
+          "Viteza reala (+0, implicit)"
         ],
         [
           "oem",
@@ -1729,7 +1729,7 @@
         ],
         [
           "outline_only",
-          "Thin outline border only"
+          "Doar contur subtire"
         ]
       ]
     },
@@ -1874,11 +1874,11 @@
       "options": [
         [
           "turn_card",
-          "Top-center iOS turn card"
+          "Card viraj sus-centru"
         ],
         [
           "turn_card_text",
-          "Turn card text offset"
+          "Deplasare text card viraj"
         ],
         [
           "eta_pill",
@@ -1914,7 +1914,7 @@
         ],
         [
           "10",
-          "Standard 10 px (default)"
+          "Standard 10 px (implicit)"
         ],
         [
           "30",
