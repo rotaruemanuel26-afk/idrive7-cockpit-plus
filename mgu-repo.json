@@ -2,17 +2,6 @@
   "schema": 1,
   "components": [
     {
-      "id": "cockpit-fullview",
-      "kind": "tool",
-      "title": "Cockpit+ FullView Companion",
-      "description": "Keeps legacy waze-on-cluster 2.x forks in pure FullView mode without overlapping C++ pods cleanly and reversibly",
-      "version": "1.1.0",
-      "mguHmi": [
-        "ID7"
-      ],
-      "path": "tools/cockpit-fullview"
-    },
-    {
       "id": "emanuel_cluster",
       "kind": "app",
       "title": "Emanuel Cluster (Cockpit+ RO)",
