@@ -270,7 +270,7 @@
         [
           "tworow",
           "STATUS_SUMMARY",
-          "Cockpit+ Status"
+          "Stare Cockpit+"
         ],
         [
           "tworow",
@@ -344,7 +344,7 @@
         [
           "tworow",
           "ALERT_PREVIEW_STATUS",
-          "Active Alert Preview"
+          "Previzualizare alerta activa"
         ],
         [
           "button",
@@ -384,7 +384,7 @@
         [
           "button",
           "ALERT_CLEAR",
-          "Clear Active Preview"
+          "Sterge previzualizarea"
         ]
       ]
     },
@@ -397,12 +397,12 @@
         [
           "button",
           "BTN_COCKPIT_NAV",
-          "FullView map, nav cards & speed..."
+          "Harta tot bordul, carduri navigatie si viteza..."
         ],
         [
           "button",
           "BTN_LAYOUT_POS",
-          "Adjust widget positions (free X/Y)..."
+          "Ajusteaza pozitiile widget-urilor (X/Y liber)..."
         ],
         "widgetMedia",
         "mediaBackdrop",
@@ -412,7 +412,7 @@
         [
           "checkbox",
           "WIDGET_CHARGING",
-          "Right widget: Charging finish time (auto)"
+          "Widget dreapta: ora final incarcare (automat)"
         ],
         "belowSpeedLine1",
         "belowSpeedLine2",
@@ -453,7 +453,7 @@
         [
           "button",
           "BTN_NAV_TO_POS",
-          "Adjust widget positions (free X/Y)..."
+          "Ajusteaza pozitiile widget-urilor (X/Y liber)..."
         ]
       ]
     },
@@ -516,7 +516,7 @@
         [
           "button",
           "BTN_HUD_TO_POS",
-          "Adjust HUD position (free X/Y)..."
+          "Ajusteaza pozitia HUD (X/Y liber)..."
         ]
       ]
     },
@@ -529,7 +529,7 @@
         [
           "button",
           "BTN_READ_NOW",
-          "Read UDS Sensors Now"
+          "Citeste senzorii acum"
         ],
         [
           "button",
@@ -579,7 +579,7 @@
         [
           "tworow",
           "DIAG_TEMPS",
-          "Engine & Gearbox Temperatures"
+          "Temperaturi motor si cutie"
         ],
         [
           "tworow",
@@ -613,7 +613,7 @@
         ],
         [
           "cluster",
-          "Cluster only"
+          "Doar bord"
         ],
         [
           "hud",
@@ -688,7 +688,7 @@
       "options": [
         [
           "own_nav_minimap",
-          "Draw HUD nav + yield for intersection mini-map"
+          "Deseneaza navigatia HUD + cedeaza la intersectie mini-map"
         ],
         [
           "own_nav_keep",
@@ -733,7 +733,7 @@
       "options": [
         [
           "efficiency_gear",
-          "Efficiency + Gear"
+          "Eficienta + treapta"
         ],
         [
           "efficiency",
@@ -745,7 +745,7 @@
         ],
         [
           "gear",
-          "Current gear (D1-D8)"
+          "Treapta curenta (D1-D8)"
         ],
         [
           "soc",
@@ -761,7 +761,7 @@
         ],
         [
           "temps",
-          "Oil + Coolant temp"
+          "Ulei + lichid racire temp"
         ],
         [
           "off",
@@ -778,7 +778,7 @@
       "options": [
         [
           "power",
-          "Power / RPM & Boost"
+          "Putere / turatie si turbo"
         ],
         [
           "power_gear",
@@ -786,7 +786,7 @@
         ],
         [
           "gear",
-          "Current gear (D1-D8)"
+          "Treapta curenta (D1-D8)"
         ],
         [
           "soc",
@@ -806,7 +806,7 @@
         ],
         [
           "temps",
-          "Oil + Coolant temp"
+          "Ulei + lichid racire temp"
         ],
         [
           "off",
@@ -823,7 +823,7 @@
       "options": [
         [
           "brake",
-          "Friction brake bar"
+          "Bara frana mecanica"
         ],
         [
           "soc",
@@ -831,7 +831,7 @@
         ],
         [
           "temps",
-          "Oil + Coolant temp"
+          "Ulei + lichid racire temp"
         ],
         [
           "soc_oil",
@@ -847,7 +847,7 @@
         ],
         [
           "gear",
-          "Current gear (D1-D8)"
+          "Treapta curenta (D1-D8)"
         ],
         [
           "off",
@@ -888,7 +888,7 @@
         ],
         [
           "gbx",
-          "Gearbox oil temp"
+          "Temp. ulei cutie"
         ],
         [
           "v12",
@@ -896,7 +896,7 @@
         ],
         [
           "iat",
-          "Intake air temp"
+          "Temp. aer admisie"
         ],
         [
           "soc",
@@ -916,7 +916,7 @@
       "options": [
         [
           "oil_cool",
-          "Oil + Coolant"
+          "Ulei + lichid racire"
         ],
         [
           "oil_gbx",
@@ -954,7 +954,7 @@
       "options": [
         [
           "power",
-          "Power / RPM & Boost"
+          "Putere / turatie si turbo"
         ],
         [
           "off",
@@ -970,19 +970,19 @@
       "options": [
         [
           "none",
-          "Frameless (no background)"
+          "Fara fundal"
         ],
         [
           "glass_light",
-          "Light translucent glass"
+          "Sticla translucida deschisa"
         ],
         [
           "glass_frost",
-          "Frosted smoke glass"
+          "Sticla fumurie mata"
         ],
         [
           "glass",
-          "Deep translucent glass"
+          "Sticla translucida inchisa"
         ],
         [
           "outline_only",
@@ -999,7 +999,7 @@
       "options": [
         [
           "below_speed",
-          "Below speed"
+          "Sub viteza"
         ],
         [
           "next_to_d",
@@ -1019,7 +1019,7 @@
       "options": [
         [
           "bar_num",
-          "Segments + bar / g"
+          "Segmente + bara / g"
         ],
         [
           "bar_only",
@@ -1322,7 +1322,7 @@
       "options": [
         [
           "fullview_dials",
-          "FullView Map (alpha cutout, default)"
+          "Harta tot bordul (implicit)"
         ],
         [
           "center_panel",
@@ -1342,7 +1342,7 @@
       "options": [
         [
           "100",
-          "1.0x (Wide, full view)"
+          "1.0x (lat, tot bordul)"
         ],
         [
           "110",
@@ -1362,7 +1362,7 @@
         ],
         [
           "150",
-          "1.5x (Closest, 1:1 crop)"
+          "1.5x (cel mai aproape)"
         ]
       ]
     },
@@ -1379,7 +1379,7 @@
         ],
         [
           "tight",
-          "Compact 36 px (wider map)"
+          "Compact 36 px (harta mai lata)"
         ],
         [
           "wide",
@@ -1387,7 +1387,7 @@
         ],
         [
           "custom",
-          "Custom (use pixel setting below)"
+          "Personalizat (setarea de mai jos)"
         ]
       ]
     },
@@ -1428,23 +1428,23 @@
       "options": [
         [
           "200",
-          "200 m before turn"
+          "200 m inainte de viraj"
         ],
         [
           "350",
-          "350 m before turn (default)"
+          "350 m inainte de viraj (implicit)"
         ],
         [
           "500",
-          "500 m before turn"
+          "500 m inainte de viraj"
         ],
         [
           "800",
-          "800 m before turn"
+          "800 m inainte de viraj"
         ],
         [
           "always",
-          "Always show while routing"
+          "Arata mereu in ruta"
         ]
       ]
     },
@@ -1456,11 +1456,11 @@
       "options": [
         [
           "auto_fit",
-          "Auto fit plate & center (default)"
+          "Potrivire automata si centru (implicit)"
         ],
         [
           "center",
-          "Center text inside plate"
+          "Text centrat in placa"
         ],
         [
           "left",
@@ -1484,11 +1484,11 @@
         ],
         [
           "large",
-          "Large (115%)"
+          "Mare (115%)"
         ],
         [
           "xlarge",
-          "Extra Large (130%)"
+          "Extra mare (130%)"
         ]
       ]
     },
@@ -1517,15 +1517,15 @@
       "options": [
         [
           "glass_light",
-          "Light translucent glass"
+          "Sticla translucida deschisa"
         ],
         [
           "glass_frost",
-          "Frosted smoke glass"
+          "Sticla fumurie mata"
         ],
         [
           "glass",
-          "Deep translucent glass"
+          "Sticla translucida inchisa"
         ],
         [
           "outline_only",
@@ -1533,7 +1533,7 @@
         ],
         [
           "none",
-          "Frameless (no background)"
+          "Fara fundal"
         ]
       ]
     },
@@ -1559,11 +1559,11 @@
         ],
         [
           "large",
-          "Large (115%)"
+          "Mare (115%)"
         ],
         [
           "xlarge",
-          "Extra Large (130%)"
+          "Extra mare (130%)"
         ]
       ]
     },
@@ -1576,15 +1576,15 @@
       "options": [
         [
           "glass_light",
-          "Light translucent glass"
+          "Sticla translucida deschisa"
         ],
         [
           "glass_frost",
-          "Frosted smoke glass"
+          "Sticla fumurie mata"
         ],
         [
           "glass",
-          "Deep translucent glass"
+          "Sticla translucida inchisa"
         ],
         [
           "outline_only",
@@ -1592,7 +1592,7 @@
         ],
         [
           "none",
-          "Frameless (no background)"
+          "Fara fundal"
         ]
       ]
     },
@@ -1605,11 +1605,11 @@
       "options": [
         [
           "auto",
-          "Auto (FullView map only)"
+          "Automat (doar harta tot bordul)"
         ],
         [
           "on",
-          "Always show"
+          "Arata mereu"
         ],
         [
           "off",
@@ -1677,7 +1677,7 @@
         ],
         [
           "oem",
-          "Classic BMW OEM"
+          "BMW clasic original"
         ]
       ]
     },
@@ -1697,11 +1697,11 @@
         ],
         [
           "large",
-          "Large (115%)"
+          "Mare (115%)"
         ],
         [
           "xlarge",
-          "Extra Large (130%)"
+          "Extra mare (130%)"
         ]
       ]
     },
@@ -1713,19 +1713,19 @@
       "options": [
         [
           "none",
-          "Frameless (no background)"
+          "Fara fundal"
         ],
         [
           "glass_light",
-          "Light translucent glass"
+          "Sticla translucida deschisa"
         ],
         [
           "glass_frost",
-          "Frosted smoke glass"
+          "Sticla fumurie mata"
         ],
         [
           "glass",
-          "Deep translucent glass"
+          "Sticla translucida inchisa"
         ],
         [
           "outline_only",
@@ -1890,11 +1890,11 @@
         ],
         [
           "gear_d",
-          "Gear display"
+          "Afisare treapta"
         ],
         [
           "cluster_all",
-          "Cluster outer readouts"
+          "Citiri exterioare bord"
         ],
         [
           "hud_all",
@@ -1910,7 +1910,7 @@
       "options": [
         [
           "2",
-          "Fine 2 px"
+          "Fin 2 px"
         ],
         [
           "10",
@@ -1918,7 +1918,7 @@
         ],
         [
           "30",
-          "Fast 30 px"
+          "Rapid 30 px"
         ]
       ]
     },
