@@ -219,6 +219,8 @@ function createBackgroundRuntime(bg) {
             const now = typeof nowMs === 'number' ? nowMs : Date.now();
             const telemetry = hub.snapshot(now);
             telemetry.weatherText = weatherText;
+            telemetry.iceWarn = (typeof telemetry.cabinTempC === 'number' && telemetry.cabinTempC <= 3) ? 'ATENTIE GHETUS' : '';
+            telemetry.bigCons = (typeof telemetry.bcFuelLPer100km === 'number' && telemetry.bcFuelLPer100km > 0) ? telemetry.bcFuelLPer100km.toFixed(1) + ' l/100km' : '';
             telemetry.greeting = (Date.now() - weatherBootAt < 20000) ? 'Salut, Emanuel!' : '';
             const units = hub.resolvedUnits();
             const profile = profileEval.evaluate(telemetry, settings.values, units, now);

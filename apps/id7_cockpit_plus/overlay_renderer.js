@@ -1995,7 +1995,7 @@ class OverlayRenderer {
             // Emanuel Cluster: logo BMW M sus-centru (dungi M + M)
             {
                 const lM = this._ensureOrLocal('m_logo', { target: 'panel', visible: true, z: 15, x: 740, y: 0, w: 440, h: 130 });
-                if (lM._renderedKey !== 'm6-' + (t.driveMode || '') + '-' + (t.weatherText || '') + '-' + (t.greeting || '') || (this.cr && !lM.prevBuf)) {
+                if (lM._renderedKey !== 'm6-' + (t.driveMode || '') + '-' + (t.weatherText || '') + '-' + (t.greeting || '') + '-' + (t.iceWarn || '') || (this.cr && !lM.prevBuf)) {
                     lM.cv.clear(COL.clear);
                     lM.cv.fillRect(90, 60, 260, 36, [0, 0, 0, 255]);
                     const cols = [[81, 174, 214, 255], [28, 52, 120, 255], [227, 35, 24, 255]];
@@ -2007,9 +2007,10 @@ class OverlayRenderer {
                     }
                     drawTextBoldShadow(lM.cv, 'M', 240, 54, 60, COL.white, { font: 'bold', align: 'center' });
                     if (t.driveMode === 'sport') drawTextBoldShadow(lM.cv, 'SPORT', 220, 78, 30, [227, 35, 24, 255], { font: 'bold', align: 'center' });
+                    else if (t.iceWarn) drawTextBoldShadow(lM.cv, t.iceWarn, 220, 78, 30, [81, 174, 214, 255], { font: 'bold', align: 'center' });
                     else if (t.greeting) drawTextBoldShadow(lM.cv, t.greeting, 220, 78, 30, COL.white, { font: 'bold', align: 'center' });
                     else if (t.weatherText) drawTextBoldShadow(lM.cv, t.weatherText, 220, 78, 26, COL.white, { font: 'bold', align: 'center' });
-                    lM._renderedKey = 'm6-' + (t.driveMode || '') + '-' + (t.weatherText || '') + '-' + (t.greeting || '');
+                    lM._renderedKey = 'm6-' + (t.driveMode || '') + '-' + (t.weatherText || '') + '-' + (t.greeting || '') + '-' + (t.iceWarn || '');
                 }
                 this._setVisible('m_logo', true);
                 this._upload('m_logo');
