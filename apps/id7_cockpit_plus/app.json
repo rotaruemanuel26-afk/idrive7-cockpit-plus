@@ -1669,7 +1669,7 @@
       "key": "speedFontStyle",
       "label": "Stil font viteza",
       "type": "choice",
-      "default": "sport",
+      "default": "oem",
       "options": [
         [
           "sport",
