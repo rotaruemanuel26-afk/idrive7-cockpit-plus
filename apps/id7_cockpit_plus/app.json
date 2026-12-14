@@ -1,7 +1,7 @@
 {
   "id": "id7_cockpit_plus",
   "title": "Emanuel Cluster",
-  "description": "Bord personalizat pentru BMW iDrive 7: hartă Waze pe tot bordul, logo BMW M, bară mare de sosire, meniuri în română, fără widget muzică.",
+  "description": "Bord personalizat pentru BMW iDrive 7: harta Waze pe tot bordul, logo BMW M, bara mare de sosire, meniuri in romana, fara widget muzica.",
   "version": "0.9.29",
   "autostart": true,
   "license": "GPL-3.0-only",
@@ -290,7 +290,7 @@
         [
           "button",
           "BTN_DIAG",
-          "Telemetrie și diagnostic"
+          "Telemetrie si diagnostic"
         ]
       ]
     },
@@ -308,7 +308,7 @@
         [
           "button",
           "BTN_UNITS_MENU",
-          "Reglaj fin unități și prag ulei..."
+          "Reglaj fin unitati si prag ulei..."
         ],
         "smartAlerts",
         [
@@ -322,7 +322,7 @@
     {
       "name": "UNITS",
       "kind": "menu",
-      "title": "Unități și praguri",
+      "title": "Unitati si praguri",
       "repoLink": false,
       "settings": [
         "tempUnit",
@@ -429,7 +429,7 @@
     {
       "name": "COCKPIT_NAV",
       "kind": "menu",
-      "title": "Navigație și viteză în bord",
+      "title": "Navigatie si viteza in bord",
       "repoLink": false,
       "settings": [
         "mapHostMode",
@@ -460,7 +460,7 @@
     {
       "name": "LAYOUT_POS",
       "kind": "menu",
-      "title": "Studio poziții widget-uri",
+      "title": "Studio pozitii widget-uri",
       "repoLink": false,
       "settings": [
         "posTarget",
@@ -523,7 +523,7 @@
     {
       "name": "DIAG",
       "kind": "menu",
-      "title": "Telemetrie și diagnostic",
+      "title": "Telemetrie si diagnostic",
       "repoLink": false,
       "items": [
         [
@@ -597,13 +597,13 @@
   "settings": [
     {
       "key": "enabled",
-      "label": "Activează Cockpit+",
+      "label": "Activeaza Cockpit+",
       "type": "bool",
       "default": true
     },
     {
       "key": "displayTarget",
-      "label": "Țintă afișare",
+      "label": "Tinta afisare",
       "type": "choice",
       "default": "both",
       "options": [
@@ -623,29 +623,29 @@
     },
     {
       "key": "uiLanguage",
-      "label": "Limbă afișare",
+      "label": "Limba afisare",
       "type": "choice",
       "default": "auto",
       "options": [
         [
           "auto",
-          "Limba mașinii (Auto)"
+          "Limba masinii (Auto)"
         ],
         [
           "zh-CN",
-          "Chineză simplificată"
+          "Chineza simplificata"
         ],
         [
           "zh-TW",
-          "Chineză tradițională"
+          "Chineza traditionala"
         ],
         [
           "en",
-          "Engleză"
+          "Engleza"
         ],
         [
           "ro",
-          "Română"
+          "Romana"
         ]
       ]
     },
@@ -663,25 +663,25 @@
     },
     {
       "key": "mediaShowAlbum",
-      "label": "Card media: arată albumul",
+      "label": "Card media: arata albumul",
       "type": "bool",
       "default": false
     },
     {
       "key": "widgetTrip",
-      "label": "Widget dreapta: consum și drum",
+      "label": "Widget dreapta: consum si drum",
       "type": "bool",
       "default": true
     },
     {
       "key": "widgetTpms",
-      "label": "Widget dreapta: stare și anvelope",
+      "label": "Widget dreapta: stare si anvelope",
       "type": "bool",
       "default": true
     },
     {
       "key": "hudNavMode",
-      "label": "HUD în navigație",
+      "label": "HUD in navigatie",
       "type": "choice",
       "default": "own_nav_minimap",
       "reset": 2,
@@ -706,7 +706,7 @@
     },
     {
       "key": "hudHeadway",
-      "label": "Distanță mașină din față (HUD)",
+      "label": "Distanta masina din fata (HUD)",
       "type": "choice",
       "default": "full",
       "options": [
@@ -726,7 +726,7 @@
     },
     {
       "key": "hudLine1",
-      "label": "HUD rândul 1 (sus)",
+      "label": "HUD randul 1 (sus)",
       "type": "choice",
       "default": "off",
       "reset": 3,
@@ -771,7 +771,7 @@
     },
     {
       "key": "hudLine2",
-      "label": "HUD rândul 2 (mijloc)",
+      "label": "HUD randul 2 (mijloc)",
       "type": "choice",
       "default": "off",
       "reset": 3,
@@ -816,7 +816,7 @@
     },
     {
       "key": "hudLine3",
-      "label": "HUD rândul 3 (jos)",
+      "label": "HUD randul 3 (jos)",
       "type": "choice",
       "default": "off",
       "reset": 1,
@@ -857,7 +857,7 @@
     },
     {
       "key": "cabinTempDisplay",
-      "label": "Temperatură habitaclu",
+      "label": "Temperatura habitaclu",
       "type": "bool",
       "default": true
     },
@@ -910,7 +910,7 @@
     },
     {
       "key": "cornerLeftDisplay",
-      "label": "Temperaturi stânga jos",
+      "label": "Temperaturi stanga jos",
       "type": "choice",
       "default": "oil_cool",
       "options": [
@@ -930,7 +930,7 @@
     },
     {
       "key": "belowSpeedLine1",
-      "label": "Sub viteză, rândul 1 (sus)",
+      "label": "Sub viteza, randul 1 (sus)",
       "type": "choice",
       "default": "off",
       "reset": 1,
@@ -947,7 +947,7 @@
     },
     {
       "key": "belowSpeedLine2",
-      "label": "Sub viteză, rândul 2 (jos)",
+      "label": "Sub viteza, randul 2 (jos)",
       "type": "choice",
       "default": "off",
       "reset": 1,
@@ -964,7 +964,7 @@
     },
     {
       "key": "belowSpeedPlate",
-      "label": "Fundal afișaj sub viteză",
+      "label": "Fundal afisaj sub viteza",
       "type": "choice",
       "default": "none",
       "options": [
@@ -992,7 +992,7 @@
     },
     {
       "key": "gearDisplay",
-      "label": "Treapta curentă (1-8 în D)",
+      "label": "Treapta curenta (1-8 in D)",
       "type": "choice",
       "default": "below_speed",
       "reset": 2,
@@ -1013,7 +1013,7 @@
     },
     {
       "key": "brakeIndicator",
-      "label": "Indicator frână",
+      "label": "Indicator frana",
       "type": "choice",
       "default": "bar_num",
       "options": [
@@ -1033,7 +1033,7 @@
     },
     {
       "key": "iceChargeBar",
-      "label": "Bară încărcare baterie (PHEV)",
+      "label": "Bara incarcare baterie (PHEV)",
       "type": "bool",
       "default": true
     },
@@ -1045,13 +1045,13 @@
     },
     {
       "key": "unitSystem",
-      "label": "Sistem unități",
+      "label": "Sistem unitati",
       "type": "choice",
       "default": "auto",
       "options": [
         [
           "auto",
-          "Automat (după mașină)"
+          "Automat (dupa masina)"
         ],
         [
           "us",
@@ -1069,7 +1069,7 @@
     },
     {
       "key": "tempUnit",
-      "label": "Unitate temperatură",
+      "label": "Unitate temperatura",
       "type": "choice",
       "default": "auto",
       "options": [
@@ -1089,7 +1089,7 @@
     },
     {
       "key": "evEffUnit",
-      "label": "Unitate eficiență electrică",
+      "label": "Unitate eficienta electrica",
       "type": "choice",
       "default": "auto",
       "options": [
@@ -1167,7 +1167,7 @@
       "options": [
         [
           "auto",
-          "Automat (detectează electric / hibrid / termic)"
+          "Automat (detecteaza electric / hibrid / termic)"
         ],
         [
           "bev",
@@ -1216,7 +1216,7 @@
     },
     {
       "key": "coolantWarnC",
-      "label": "Avertizare lichid răcire",
+      "label": "Avertizare lichid racire",
       "type": "number",
       "unit": "degC",
       "default": 108,
@@ -1283,7 +1283,7 @@
     },
     {
       "key": "clusterNudgeX",
-      "label": "Deplasare afișaj bord X",
+      "label": "Deplasare afisaj bord X",
       "type": "number",
       "unit": "px",
       "default": 0,
@@ -1299,7 +1299,7 @@
     },
     {
       "key": "clusterNudgeY",
-      "label": "Deplasare afișaj bord Y",
+      "label": "Deplasare afisaj bord Y",
       "type": "number",
       "unit": "px",
       "default": 0,
@@ -1315,7 +1315,7 @@
     },
     {
       "key": "mapHostMode",
-      "label": "Hartă CarPlay pe tot ecranul",
+      "label": "Harta CarPlay pe tot ecranul",
       "type": "choice",
       "default": "fullview_dials",
       "reset": 5,
@@ -1336,7 +1336,7 @@
     },
     {
       "key": "nativeMapZoom",
-      "label": "Zoom hartă mică",
+      "label": "Zoom harta mica",
       "type": "choice",
       "default": "140",
       "options": [
@@ -1368,7 +1368,7 @@
     },
     {
       "key": "mapBezelFeather",
-      "label": "Lățime estompare margine",
+      "label": "Latime estompare margine",
       "type": "choice",
       "default": "standard",
       "reset": 5,
@@ -1393,7 +1393,7 @@
     },
     {
       "key": "mapBezelFeatherCustomPx",
-      "label": "Lățime estompare hartă",
+      "label": "Latime estompare harta",
       "type": "number",
       "unit": "px",
       "default": 52,
@@ -1422,7 +1422,7 @@
     },
     {
       "key": "turnCardTriggerM",
-      "label": "Distanță declanșare viraj",
+      "label": "Distanta declansare viraj",
       "type": "choice",
       "default": "350",
       "options": [
@@ -1470,7 +1470,7 @@
     },
     {
       "key": "turnCardScale",
-      "label": "Mărime card viraj",
+      "label": "Marime card viraj",
       "type": "choice",
       "default": "standard",
       "options": [
@@ -1539,13 +1539,13 @@
     },
     {
       "key": "clusterEtaPill",
-      "label": "Capsulă sosire jos",
+      "label": "Capsula sosire jos",
       "type": "bool",
       "default": true
     },
     {
       "key": "etaPillScale",
-      "label": "Mărime capsulă sosire",
+      "label": "Marime capsula sosire",
       "type": "choice",
       "default": "standard",
       "options": [
@@ -1569,7 +1569,7 @@
     },
     {
       "key": "etaPillPlate",
-      "label": "Fundal capsulă sosire",
+      "label": "Fundal capsula sosire",
       "type": "choice",
       "default": "glass_light",
       "reset": 2,
@@ -1598,7 +1598,7 @@
     },
     {
       "key": "clusterSpeedOverlay",
-      "label": "Viteză digitală suprapusă",
+      "label": "Viteza digitala suprapusa",
       "type": "choice",
       "default": "auto",
       "reset": 2,
@@ -1619,7 +1619,7 @@
     },
     {
       "key": "speedDisplayOffset",
-      "label": "Corecție viteză afișată",
+      "label": "Corectie viteza afisata",
       "type": "choice",
       "default": "0",
       "options": [
@@ -1667,7 +1667,7 @@
     },
     {
       "key": "speedFontStyle",
-      "label": "Stil font viteză",
+      "label": "Stil font viteza",
       "type": "choice",
       "default": "sport",
       "options": [
@@ -1683,7 +1683,7 @@
     },
     {
       "key": "speedScale",
-      "label": "Mărime viteză",
+      "label": "Marime viteza",
       "type": "choice",
       "default": "standard",
       "options": [
@@ -1707,7 +1707,7 @@
     },
     {
       "key": "speedPlate",
-      "label": "Fundal viteză",
+      "label": "Fundal viteza",
       "type": "choice",
       "default": "none",
       "options": [
@@ -1768,7 +1768,7 @@
     },
     {
       "key": "etaPillNudgeX",
-      "label": "Deplasare capsulă sosire X",
+      "label": "Deplasare capsula sosire X",
       "type": "number",
       "unit": "px",
       "default": 0,
@@ -1783,7 +1783,7 @@
     },
     {
       "key": "etaPillNudgeY",
-      "label": "Deplasare capsulă sosire Y",
+      "label": "Deplasare capsula sosire Y",
       "type": "number",
       "unit": "px",
       "default": 0,
@@ -1798,7 +1798,7 @@
     },
     {
       "key": "speedOverlayNudgeX",
-      "label": "Deplasare viteză X",
+      "label": "Deplasare viteza X",
       "type": "number",
       "unit": "px",
       "default": 0,
@@ -1816,7 +1816,7 @@
     },
     {
       "key": "speedOverlayNudgeY",
-      "label": "Deplasare viteză Y",
+      "label": "Deplasare viteza Y",
       "type": "number",
       "unit": "px",
       "default": 0,
@@ -1834,7 +1834,7 @@
     },
     {
       "key": "gearNudgeX",
-      "label": "Deplasare treaptă X",
+      "label": "Deplasare treapta X",
       "type": "number",
       "unit": "px",
       "default": 0,
@@ -1851,7 +1851,7 @@
     },
     {
       "key": "gearNudgeY",
-      "label": "Deplasare treaptă Y",
+      "label": "Deplasare treapta Y",
       "type": "number",
       "unit": "px",
       "default": 0,
@@ -1886,7 +1886,7 @@
         ],
         [
           "speed_overlay",
-          "Viteză digitală suprapusă"
+          "Viteza digitala suprapusa"
         ],
         [
           "gear_d",
@@ -1930,7 +1930,7 @@
       "options": [
         [
           "auto",
-          "Automat (în afara mașinii)"
+          "Automat (in afara masinii)"
         ],
         [
           "phev",

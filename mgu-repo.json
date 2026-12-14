@@ -16,7 +16,7 @@
       "id": "id7_cockpit_plus",
       "kind": "app",
       "title": "Emanuel Cluster (Cockpit+ RO)",
-      "description": "Bord personalizat pentru BMW iDrive 7: hartă Waze pe tot bordul, logo BMW M, bară mare de sosire, meniuri în română, fără widget muzică.",
+      "description": "Bord personalizat pentru BMW iDrive 7: harta Waze pe tot bordul, logo BMW M, bara mare de sosire, meniuri in romana, fara widget muzica.",
       "version": "0.9.29",
       "mguHmi": [
         "ID7"
