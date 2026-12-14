@@ -92,5 +92,7 @@
   "Power %": "Putere %",
   "eDRIVE": "eDRIVE",
   "REGEN ACTIVE": "REGENERARE ACTIVA",
-  "HV PACK": "BATERIE HV"
+  "HV PACK": "BATERIE HV",
+  "CHARGE": "INCARCARE",
+  "OFF": "OPRIT"
 }
