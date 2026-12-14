@@ -37,8 +37,9 @@
           "--omit-sdk",
           "id7_cockpit_plus"
         ],
-        "output": "dist/id7_cockpit_plus"
-      }
+        "output": "dist/id7_cockpit_plus@0.9.29.mgu"
+      },
+      "path": "apps/id7_cockpit_plus"
     }
   ]
 }
