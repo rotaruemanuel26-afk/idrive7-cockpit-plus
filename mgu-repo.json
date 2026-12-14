@@ -6,7 +6,7 @@
       "kind": "tool",
       "title": "Cockpit+ FullView Companion",
       "description": "Keeps legacy waze-on-cluster 2.x forks in pure FullView mode without overlapping C++ pods cleanly and reversibly",
-      "version": "1.1.1",
+      "version": "1.1.2",
       "mguHmi": [
         "ID7"
       ],

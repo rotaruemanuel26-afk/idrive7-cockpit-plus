@@ -157,6 +157,7 @@ function buildCockpitProfileText(srcText) {
   for (var i = 0; i < POD_KEYS.length; i++) {
     body = upsertIniKey(body, POD_KEYS[i], '0', section);
   }
+  body = upsertIniKey(body, 'fullview_mode', 'panel-safe', section);
   return banner + body;
 }
 
