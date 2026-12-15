@@ -2211,7 +2211,7 @@ class OverlayRenderer {
                         this.lastRightWidgetKey = rwKey;
                     }
                     this._lastMediaCtx = { rwRect, showMediaBackdrop, showMediaAlbum, isIce: isIceCar, page: rightWidgetPage, panelAllowed: true };
-                } else if (['meteo','baterie','motor','consum','putere','habitaclu'].indexOf(rightWidgetPage) >= 0) {
+                } else if (['meteo','baterie','motor','consum','putere','habitaclu','incarcare','autonomie','bateriemare','tripdetaliu','recuperare','roti','ora'].indexOf(rightWidgetPage) >= 0) {
                     this.mediaMarqueeActive = false;
                     const rwKey = rightWidgetPage + '|' + (t.weatherText || '') + '|' + Math.round(t.soc || -1) + '|' + Math.round(t.erangeKm || -1) + '|' + Math.round(t.frangeKm || -1) + '|' + (t.v12 || '') + '|' + Math.round(t.oilTempC || -99) + '|' + Math.round(t.coolantTempC || -99) + '|' + Math.round(t.hvKw || 0) + '|' + Math.round(t.cabinTempC || -99) + '|' + Math.round((t.avgFuelL100 || 0) * 10) + '|' + Math.round(t.bcAvgSpeedKmh || -1);
                     if (rwKey !== this.lastRightWidgetKey || !lRw.prevBuf) {
@@ -3578,7 +3578,7 @@ class OverlayRenderer {
         const midX = 206;
         if (page === 'meteo') {
             drawTextBoldShadow(cv, 'METEO', midX, 120, 22, COL.cyan, { font: 'bold', align: 'center' });
-            drawTextBoldShadow(cv, t.weatherText || 'Se incarca...', midX, 220, 34, COL.white, { font: 'bold', align: 'center' });
+            drawTextBoldShadow(cv, t.weatherText || ('Habitaclu ' + Math.round(t.cabinTempC || 0) + ' C'), midX, 220, 34, COL.white, { font: 'bold', align: 'center' });
             drawTextBoldShadow(cv, 'Dragomiresti-Vale', midX, 300, 22, COL.tagGray, { font: 'bold', align: 'center' });
         } else if (page === 'motor') {
             drawTextBoldShadow(cv, 'MOTOR', midX, 110, 22, COL.cyan, { font: 'bold', align: 'center' });
@@ -3598,6 +3598,39 @@ class OverlayRenderer {
             drawTextBoldShadow(cv, 'HABITACLU', midX, 110, 22, COL.cyan, { font: 'bold', align: 'center' });
             drawTextBoldShadow(cv, Math.round(t.cabinTempC || 0) + ' C', midX, 240, 64, COL.white, { font: 'num', align: 'center' });
             drawTextBoldShadow(cv, 'Baterie 12V ' + (t.v12 ? Number(t.v12).toFixed(1) + ' V' : '-- V'), midX, 340, 28, COL.white, { font: 'bold', align: 'center' });
+        } else if (page === 'incarcare') {
+            const chg = t.charging || {};
+            drawTextBoldShadow(cv, 'INCARCARE', midX, 110, 22, COL.cyan, { font: 'bold', align: 'center' });
+            drawTextBoldShadow(cv, chg.finishTimeText || '--:--', midX, 230, 64, COL.white, { font: 'num', align: 'center' });
+            drawTextBoldShadow(cv, chg.remainText ? ('ramas ' + chg.remainText) : 'Neconectat', midX, 330, 28, COL.icyBlue, { font: 'bold', align: 'center' });
+        } else if (page === 'autonomie') {
+            drawTextBoldShadow(cv, 'AUTONOMIE', midX, 110, 22, COL.cyan, { font: 'bold', align: 'center' });
+            drawTextBoldShadow(cv, Math.round((t.erangeKm || 0) + (t.frangeKm || 0)) + ' km', midX, 230, 64, COL.white, { font: 'num', align: 'center' });
+            drawTextBoldShadow(cv, 'Electric ' + Math.round(t.erangeKm || 0) + ' + Benzina ' + Math.round(t.frangeKm || 0), midX, 330, 26, COL.icyBlue, { font: 'bold', align: 'center' });
+        } else if (page === 'bateriemare') {
+            drawTextBoldShadow(cv, 'BATERIE MARE', midX, 110, 22, COL.cyan, { font: 'bold', align: 'center' });
+            drawTextBoldShadow(cv, Math.round(t.hvVolts || 0) + ' V', midX, 220, 56, COL.white, { font: 'num', align: 'center' });
+            drawTextBoldShadow(cv, 'Temp ' + Math.round(t.battTempC || 0) + ' C', midX, 320, 32, COL.white, { font: 'bold', align: 'center' });
+        } else if (page === 'tripdetaliu') {
+            drawTextBoldShadow(cv, 'TRIP', midX, 110, 22, COL.cyan, { font: 'bold', align: 'center' });
+            drawTextBoldShadow(cv, (t.tripDistKm ? Number(t.tripDistKm).toFixed(1) : '0') + ' km', midX, 220, 52, COL.white, { font: 'num', align: 'center' });
+            drawTextBoldShadow(cv, Math.round(t.tripMinutes || 0) + ' min, medie ' + Math.round(t.bcAvgSpeedKmh || 0) + ' km/h', midX, 320, 26, COL.icyBlue, { font: 'bold', align: 'center' });
+        } else if (page === 'recuperare') {
+            drawTextBoldShadow(cv, 'RECUPERARE', midX, 110, 22, COL.cyan, { font: 'bold', align: 'center' });
+            drawTextBoldShadow(cv, Math.round(t.regenRecoveryPct || 0) + '%', midX, 240, 64, COL.white, { font: 'num', align: 'center' });
+            drawTextBoldShadow(cv, 'Rulare libera ' + (t.bcCoastingKm ? Number(t.bcCoastingKm).toFixed(1) : '0') + ' km', midX, 340, 26, COL.icyBlue, { font: 'bold', align: 'center' });
+        } else if (page === 'roti') {
+            const tp = t.tpms || {};
+            const f = (c) => tp[c] && tp[c].pressureBar ? tp[c].pressureBar.toFixed(2) : '--';
+            drawTextBoldShadow(cv, 'ROTI BAR', midX, 110, 22, COL.cyan, { font: 'bold', align: 'center' });
+            drawTextBoldShadow(cv, 'FS ' + f('FL') + '   FD ' + f('FR'), midX, 220, 36, COL.white, { font: 'bold', align: 'center' });
+            drawTextBoldShadow(cv, 'SS ' + f('RL') + '   SD ' + f('RR'), midX, 320, 36, COL.white, { font: 'bold', align: 'center' });
+        } else if (page === 'ora') {
+            const d = new Date();
+            const hh = ('0' + d.getHours()).slice(-2), mm = ('0' + d.getMinutes()).slice(-2);
+            drawTextBoldShadow(cv, 'ORA', midX, 110, 22, COL.cyan, { font: 'bold', align: 'center' });
+            drawTextBoldShadow(cv, hh + ':' + mm, midX, 250, 80, COL.white, { font: 'num', align: 'center' });
+            drawTextBoldShadow(cv, d.getDate() + '.' + (d.getMonth() + 1) + '.' + d.getFullYear(), midX, 350, 30, COL.icyBlue, { font: 'bold', align: 'center' });
         } else {
             drawTextBoldShadow(cv, 'BATERIE', midX, 110, 22, COL.cyan, { font: 'bold', align: 'center' });
             drawTextBoldShadow(cv, (typeof t.soc === 'number' ? Math.round(t.soc) + '%' : '--%'), midX, 210, 72, COL.white, { font: 'num', align: 'center' });
