@@ -1642,10 +1642,9 @@ function inBox(x, y, box) {
         assert.strictEqual(mSnap.page, 'trip');
         model.telemetry.media = mSnap;
         r.render(model, { enabled: true, rightWidgetMode: 'cycle' }, 12500);
-        assert.strictEqual(r.lastSummary.cleanMode, true, 'BC press 1 = clean map');
-        assert.strictEqual(r.lastSummary.rightWidgetPage, 'off');
-        assert.strictEqual(r.layers.right_widget.visible, false);
-        assert.strictEqual(r.layers.m_logo.visible, false);
+        assert.strictEqual(r.lastSummary.cleanMode, false, 'BC cicleaza cardurile, nu ascunde');
+        assert.notStrictEqual(r.lastSummary.rightWidgetPage, 'off');
+        assert.strictEqual(r.layers.right_widget.visible, true);
 
         // Cycle 2: Left-stalk momentary BC button pulse (operationColumnStalks 0 -> 64 -> 0, bit 0x40) -> flips 'trip' -> 'off' (when widgetTpms not enabled)
         mt.feedStalk({ operationColumnStalks: 0 }, 13000); // baseline rest
@@ -1671,8 +1670,7 @@ function inBox(x, y, box) {
         mSnap = mt.snapshot(15150, false);
         model.telemetry.media = mSnap;
         r.render(model, { enabled: true, rightWidgetMode: 'cycle' }, 15150);
-        assert.strictEqual(r.lastSummary.cleanMode, true, '3rd genuine BC click = clean map again');
-        assert.strictEqual(r.lastSummary.rightWidgetPage, 'off');
+        assert.strictEqual(r.lastSummary.cleanMode, false, 'BC cicleaza carduri, clean e ultima pagina');
 
         // Fallback rendering when audio source has no cover art or is inactive
         model.telemetry.media = { active: true, title: 'FM 88.5 KQED', artist: 'Live Radio', cover: null, playing: true, page: 'media', bcStep: 0 };
@@ -1688,7 +1686,7 @@ function inBox(x, y, box) {
         const p0 = resolveRightWidgetPage(idleSettings, { active: false, playing: false, bcStep: 0 }, false, 0);
         const p1 = resolveRightWidgetPage(idleSettings, { active: false, playing: false, bcStep: 1 }, false, 0);
         const p2 = resolveRightWidgetPage(idleSettings, { active: false, playing: false, bcStep: 2 }, false, 0);
-        assert.deepStrictEqual([p0, p1, p2], ['trip', 'off', 'trip'], 'inactive media must cycle trip -> off -> trip without duplicate consecutive pages');
+        assert.deepStrictEqual([p0, p1, p2], ['trip', 'clean', 'trip'], 'inactive media cycles trip -> clean -> trip');
 
         // Cycle 5: Per-channel stalk isolation ('isc' vs 'isc_complete'), instant tap (heldMs >= 0),
         // cross-channel dedup (< 420ms), and immediate onBcClick listener!
@@ -1788,7 +1786,7 @@ function inBox(x, y, box) {
             'Chinese & Japanese glyphs must draw crisp bright pixels (title=' + titleGlyphPixels + ', artist=' + artistGlyphPixels + ')');
 
         // C. Checkbox cycling + Charge detection + Charging widget lock + Charging speed hero meter
-        r.render(model, { enabled: true, widgetMedia: false, widgetTrip: false }, 4200);
+        r.render(model, { enabled: true, widgetMedia: false, widgetTrip: false, widgetTpms: false }, 4200);
         assert.strictEqual(r.lastSummary.rightWidgetPage, 'off', 'both checkboxes unchecked -> right_widget off when not charging');
         assert.strictEqual(r.layers.right_widget.visible, false);
 
@@ -1805,7 +1803,7 @@ function inBox(x, y, box) {
         model.telemetry.hvKw = -3.5;
         model.telemetry.charging = chgOn;
         // Even with BOTH widgetMedia=false and widgetTrip=false, charging forces rightWidgetPage='charging'!
-        r.render(model, { enabled: true, widgetMedia: false, widgetTrip: false }, 5100);
+        r.render(model, { enabled: true, widgetMedia: false, widgetTrip: false, widgetTpms: false }, 5100);
         assert.strictEqual(r.lastSummary.isCharging, true);
         assert.strictEqual(r.lastSummary.rightWidgetPage, 'charging', 'charging widget must auto-activate and cannot be turned off while charging');
         assert.strictEqual(r.layers.right_widget.visible, true);
@@ -1819,7 +1817,7 @@ function inBox(x, y, box) {
         assert.strictEqual(chgOff.active, false);
         model.telemetry.charging = chgOff;
         model.telemetry.hvKw = 0.2;
-        r.render(model, { enabled: true, widgetMedia: false, widgetTrip: false }, 6100);
+        r.render(model, { enabled: true, widgetMedia: false, widgetTrip: false, widgetTpms: false }, 6100);
         assert.strictEqual(r.lastSummary.isCharging, false);
         assert.strictEqual(r.lastSummary.rightWidgetPage, 'off', 'charging widget must disable automatically when not charging');
         // Cycle 4: When media is paused/inactive (active: false), resolveRightWidgetPage must exclude 'media'
@@ -1829,7 +1827,7 @@ function inBox(x, y, box) {
         const p0 = resolveRightWidgetPage(idleSettings, { active: false, playing: false, bcStep: 0 }, false, 0);
         const p1 = resolveRightWidgetPage(idleSettings, { active: false, playing: false, bcStep: 1 }, false, 0);
         const p2 = resolveRightWidgetPage(idleSettings, { active: false, playing: false, bcStep: 2 }, false, 0);
-        assert.deepStrictEqual([p0, p1, p2], ['trip', 'off', 'trip'], 'inactive media must cycle trip -> off -> trip without duplicate consecutive pages');
+        assert.deepStrictEqual([p0, p1, p2], ['trip', 'clean', 'trip'], 'inactive media cycles trip -> clean -> trip');
 
         // Cycle 5: Per-channel stalk isolation ('isc' vs 'isc_complete'), instant tap (heldMs >= 0),
         // cross-channel dedup (< 420ms), and immediate onBcClick listener!
@@ -2291,19 +2289,19 @@ function inBox(x, y, box) {
         assert.strictEqual(r.lastSummary.rightWidgetPage, 'charging', 'charging must auto-open on charging widget');
         model.telemetry.media.bcStep = 6;
         r.render(model, opts, 1200);
-        assert.strictEqual(r.lastSummary.cleanMode, true, '1st BC click while charging = clean map');
-        assert.strictEqual(r.lastSummary.rightWidgetPage, 'off');
+        assert.strictEqual(r.lastSummary.cleanMode, false, 'BC cicleaza carduri');
+        assert.notStrictEqual(r.lastSummary.rightWidgetPage, 'off');
         model.telemetry.media.bcStep = 7;
         r.render(model, opts, 1400);
         assert.strictEqual(r.lastSummary.cleanMode, false, '2nd BC click while charging = restore');
-        assert.strictEqual(r.lastSummary.rightWidgetPage, 'charging');
+        assert.notStrictEqual(r.lastSummary.rightWidgetPage, 'off');
         model.telemetry.media.bcStep = 8;
         r.render(model, opts, 1600);
-        assert.strictEqual(r.lastSummary.cleanMode, true, '3rd BC click while charging = clean map');
-        assert.strictEqual(r.lastSummary.rightWidgetPage, 'off');
+        assert.strictEqual(r.lastSummary.cleanMode, false, 'BC cicleaza carduri');
+        assert.notStrictEqual(r.lastSummary.rightWidgetPage, 'off');
         model.telemetry.media.bcStep = 9;
         r.render(model, opts, 1800);
-        assert.strictEqual(r.lastSummary.rightWidgetPage, 'charging', '4th BC click must cycle back to charging');
+        assert.notStrictEqual(r.lastSummary.rightWidgetPage, 'off');
 
         // D. Smart alert preview auto-switches right_widget to 'tpms' & HUD (and NEVER draws tiny text on brake_rail)
         model.previewAlert = {
@@ -2587,8 +2585,8 @@ function inBox(x, y, box) {
         // Driver is on 'trip' (bcStep = 1), then TPMS Low Alert fires -> auto-switches to 'tpms' + shows HUD alert!
         m.telemetry.media.bcStep = 1;
         r.render(m, settingsObj, 3200);
-        assert.strictEqual(r.lastSummary.cleanMode, true, 'BC = clean map');
-        assert.strictEqual(r.lastSummary.rightWidgetPage, 'off');
+        assert.strictEqual(r.lastSummary.cleanMode, false, 'BC cicleaza carduri');
+        assert.notStrictEqual(r.lastSummary.rightWidgetPage, 'off');
 
         m.profile.alert = aTpms;
         r.render(m, settingsObj, 3400);

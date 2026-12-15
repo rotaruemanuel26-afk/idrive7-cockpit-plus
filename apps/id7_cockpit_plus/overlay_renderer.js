@@ -1623,12 +1623,12 @@ class OverlayRenderer {
             this._lastBcStep = curBcStep;
             this._cleanMode = false;
         } else if (curBcStep !== this._lastBcStep) {
-            if (Math.abs(curBcStep - this._lastBcStep) % 2 === 1) this._cleanMode = !this._cleanMode;
+            this._cleanMode = false; // BC cicleaza cardurile, nu mai ascunde tot
             this._lastBcStep = curBcStep;
         }
-        const cleanMode = Boolean(this._cleanMode) && !activeAlert; // alerta activa sparge modul clean
-        const rightWidgetPage = (!panelAllowed || isOuterOnlyMode || isPureNativeMode || cleanMode) ? 'off'
-            : (activeAlert ? 'tpms' : resolveRightWidgetPage(s, media, isCharging, curBcStep));
+        const _resolvedPage = activeAlert ? 'tpms' : resolveRightWidgetPage(s, media, isCharging, curBcStep);
+        const cleanMode = (_resolvedPage === 'clean') && !activeAlert; // clean e pagina in rotatia BC, dupa carduri
+        const rightWidgetPage = (!panelAllowed || isOuterOnlyMode || isPureNativeMode || cleanMode) ? 'off' : _resolvedPage;
 
         let hero;
         let heroCol;
