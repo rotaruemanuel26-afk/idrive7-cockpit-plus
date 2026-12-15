@@ -743,7 +743,7 @@ function inBox(x, y, box) {
         rDefault.render(modelA, fullCfg, 5000);
         await wait(60);
 
-        assert.strictEqual(recorded.layers.filter((l) => l.target === 'panel' && (!l.kind || l.kind === 'image')).length, 7, 'when crHostMask is absent, fullview_dials falls back to native and activates 5 outer zones + hv_soc_gauge + right_widget (auto-hiding speed)');
+        assert.strictEqual(recorded.layers.filter((l) => l.target === 'panel' && (!l.kind || l.kind === 'image')).length, 8, 'when crHostMask is absent, fullview_dials falls back to native and activates 5 outer zones + hv_soc_gauge + right_widget + m_logo (auto-hiding speed)');
         assert.strictEqual(recorded.layers.some((l) => l.target === 'panel' && l.kind === 'effect'), false, 'must never create blackening overlay effect layers');
         assert(rDefault.layerCount() <= 16);
         assert(rDefault.pixelBytesTotal() < 3.5 * 1024 * 1024);
@@ -1642,8 +1642,10 @@ function inBox(x, y, box) {
         assert.strictEqual(mSnap.page, 'trip');
         model.telemetry.media = mSnap;
         r.render(model, { enabled: true, rightWidgetMode: 'cycle' }, 12500);
-        assert.strictEqual(r.lastSummary.rightWidgetPage, 'trip');
-        assert.strictEqual(r.layers.right_widget.visible, true);
+        assert.strictEqual(r.lastSummary.cleanMode, true, 'BC press 1 = clean map');
+        assert.strictEqual(r.lastSummary.rightWidgetPage, 'off');
+        assert.strictEqual(r.layers.right_widget.visible, false);
+        assert.strictEqual(r.layers.m_logo.visible, false);
 
         // Cycle 2: Left-stalk momentary BC button pulse (operationColumnStalks 0 -> 64 -> 0, bit 0x40) -> flips 'trip' -> 'off' (when widgetTpms not enabled)
         mt.feedStalk({ operationColumnStalks: 0 }, 13000); // baseline rest
@@ -1653,8 +1655,9 @@ function inBox(x, y, box) {
         assert.strictEqual(mSnap.page, 'tpms');
         model.telemetry.media = mSnap;
         r.render(model, { enabled: true, rightWidgetMode: 'cycle' }, 13220);
-        assert.strictEqual(r.lastSummary.rightWidgetPage, 'off');
-        assert.strictEqual(r.layers.right_widget.visible, false);
+        assert.strictEqual(r.lastSummary.cleanMode, false, 'BC press 2 = restore');
+        assert.strictEqual(r.lastSummary.rightWidgetPage, 'media');
+        assert.strictEqual(r.layers.right_widget.visible, true);
 
         // Cycle 3: Quick double-tap of left-stalk HBA button must NOT cycle right_widget; genuine BC click cycles back to 'media'
         mt.feedStalk({ operationColumnStalks: 0, statusPushButtonMainBeamAssistant: 'TASTER_GEDRUECKT' }, 14000);
@@ -1668,7 +1671,8 @@ function inBox(x, y, box) {
         mSnap = mt.snapshot(15150, false);
         model.telemetry.media = mSnap;
         r.render(model, { enabled: true, rightWidgetMode: 'cycle' }, 15150);
-        assert.strictEqual(r.lastSummary.rightWidgetPage, 'media', '3rd genuine BC click must cycle right_widget back to media');
+        assert.strictEqual(r.lastSummary.cleanMode, true, '3rd genuine BC click = clean map again');
+        assert.strictEqual(r.lastSummary.rightWidgetPage, 'off');
 
         // Fallback rendering when audio source has no cover art or is inactive
         model.telemetry.media = { active: true, title: 'FM 88.5 KQED', artist: 'Live Radio', cover: null, playing: true, page: 'media', bcStep: 0 };
@@ -1808,7 +1812,7 @@ function inBox(x, y, box) {
         assert.strictEqual(r.lastSummary.hero.value, '+3.5', 'below_speed must replace -- mi/kWh with charging speed +kW');
         assert.strictEqual(r.lastSummary.hero.bolt, true, 'charging speed hero must display lightning bolt');
         assert.strictEqual(r.lastSummary.hero.unit, 'kW');
-        assert.strictEqual(r.lastSummary.subText, 'CHARGING 16A');
+        assert.strictEqual(r.lastSummary.subText, 'INCARCARE 16A');
 
         // When car finishes/unplugs (not charging), charging widget automatically disables
         const chgOff = computeChargingState({ wirePlugged: false, lscStatus: 'done', _shorePowerSince: 0 }, { speedKmh: 0, rpm: 0, hvKw: 0.1, soc: 100, stage: 'P' }, 6000);
@@ -2287,13 +2291,16 @@ function inBox(x, y, box) {
         assert.strictEqual(r.lastSummary.rightWidgetPage, 'charging', 'charging must auto-open on charging widget');
         model.telemetry.media.bcStep = 6;
         r.render(model, opts, 1200);
-        assert.strictEqual(r.lastSummary.rightWidgetPage, 'media', '1st BC click while charging must switch to media');
+        assert.strictEqual(r.lastSummary.cleanMode, true, '1st BC click while charging = clean map');
+        assert.strictEqual(r.lastSummary.rightWidgetPage, 'off');
         model.telemetry.media.bcStep = 7;
         r.render(model, opts, 1400);
-        assert.strictEqual(r.lastSummary.rightWidgetPage, 'trip', '2nd BC click while charging must switch to trip');
+        assert.strictEqual(r.lastSummary.cleanMode, false, '2nd BC click while charging = restore');
+        assert.strictEqual(r.lastSummary.rightWidgetPage, 'charging');
         model.telemetry.media.bcStep = 8;
         r.render(model, opts, 1600);
-        assert.strictEqual(r.lastSummary.rightWidgetPage, 'off', '3rd BC click while charging must hide right widget');
+        assert.strictEqual(r.lastSummary.cleanMode, true, '3rd BC click while charging = clean map');
+        assert.strictEqual(r.lastSummary.rightWidgetPage, 'off');
         model.telemetry.media.bcStep = 9;
         r.render(model, opts, 1800);
         assert.strictEqual(r.lastSummary.rightWidgetPage, 'charging', '4th BC click must cycle back to charging');
@@ -2564,8 +2571,9 @@ function inBox(x, y, box) {
                 media: { active: true, playing: true, title: 'The Daily', artist: 'NYT', bcStep: 2 },
             },
         };
-        // Step 2 in ['media', 'trip', 'tpms', 'off'] -> normal 4-wheel 'tpms' view!
         r.render(m, settingsObj, 3000);
+        assert.strictEqual(r.lastSummary.rightWidgetPage, 'media');
+        r.render(m, { enabled: true, widgetMedia: false, widgetTrip: false, widgetTpms: true }, 3050);
         assert.strictEqual(r.lastSummary.rightWidgetPage, 'tpms');
         // Upgraded Vehicle Health + 4-wheel TPMS widget keeps ry >= 455 (world y >= 543) clear of stock range labels (world y >= 550)!
         let belowSafe = 0;
@@ -2579,7 +2587,8 @@ function inBox(x, y, box) {
         // Driver is on 'trip' (bcStep = 1), then TPMS Low Alert fires -> auto-switches to 'tpms' + shows HUD alert!
         m.telemetry.media.bcStep = 1;
         r.render(m, settingsObj, 3200);
-        assert.strictEqual(r.lastSummary.rightWidgetPage, 'trip');
+        assert.strictEqual(r.lastSummary.cleanMode, true, 'BC = clean map');
+        assert.strictEqual(r.lastSummary.rightWidgetPage, 'off');
 
         m.profile.alert = aTpms;
         r.render(m, settingsObj, 3400);
@@ -3201,8 +3210,8 @@ function inBox(x, y, box) {
         // Verify cluster lane_guidance is removed (stock OEM cluster lanes used) while ETA pill & speed work cleanly
         assert.strictEqual(r.layers.lane_guidance, undefined, 'cluster lane_guidance must not be created');
         assert.strictEqual(r.layers.eta_pill.visible, true);
-        assert.strictEqual(r.layers.eta_pill.rect.x, 760);
-        assert.strictEqual(r.layers.eta_pill.rect.y, 628);
+        assert.strictEqual(r.layers.eta_pill.rect.x, 560); // Emanuel Cluster: bara mare 800x62
+        assert.strictEqual(r.layers.eta_pill.rect.y, 612);
         assert(!r.layers.guidance_turn_card || !r.layers.guidance_turn_card.visible, 'turn card must wait until within trigger distance');
         assert.strictEqual(r.layers.speed.visible, true);
         assert.strictEqual(r.layers.speed.rect.x, 334);
@@ -3306,7 +3315,7 @@ function inBox(x, y, box) {
         assert.strictEqual(r.layers.right_widget.rect.w, RIGHT_WIDGET_BASE.w);
         assert.strictEqual(r.layers.guidance_turn_card.rect.x, 730);
         assert.strictEqual(r.layers.guidance_turn_card.rect.y, 140);
-        assert.strictEqual(r.layers.eta_pill.rect.x, 745);
+        assert.strictEqual(r.layers.eta_pill.rect.x, 578, 'bara mare 800px e tinuta in afara GEAR_WIN');
         assert.strictEqual(r.layers.speed.rect.x, 380);
         assert.strictEqual(r.layers.gear_d.rect.x, 1461, 'gear_d custom override must never breach KOMBI4 GEAR_WIN x>=1461 floor');
 
@@ -3323,11 +3332,11 @@ function inBox(x, y, box) {
     await test('Cockpit+ app.json, mgu-repo.json, package.json, icon.png & build_catalog.js offline validation', () => {
         const appSpec = JSON.parse(fs.readFileSync(path.join(APP_DIR, 'app.json'), 'utf8'));
         assert.strictEqual(appSpec.id, 'id7_cockpit_plus');
-        assert.strictEqual(appSpec.title, 'Cockpit+');
+        assert.strictEqual(appSpec.title, 'Emanuel Cluster');
         assert.strictEqual(appSpec.loggingId, 'OA7C');
-        assert.strictEqual(appSpec.requires && appSpec.requires['cluster-render'], '2.9.11');
-        assert.strictEqual(appSpec.requires && appSpec.requires['waze-on-cluster'], '2.9.8');
-        assert.strictEqual(appSpec.requires && appSpec.requires['cockpit-fullview'], '1.1.0');
+        assert.strictEqual(appSpec.requires && appSpec.requires['cluster-render'], '0.0.1');
+        assert.strictEqual(appSpec.requires && appSpec.requires['waze-on-cluster'], '0.0.1');
+        assert.strictEqual(appSpec.requires && appSpec.requires['cockpit-fullview'], '0.0.1');
         assert(!appSpec.npmFiles, 'jpeg_decoder.js must be bundled directly without npmFiles');
         assert(fs.existsSync(path.join(APP_DIR, 'jpeg_decoder.js')));
 
@@ -4236,13 +4245,13 @@ function inBox(x, y, box) {
             assert.strictEqual(deStr.SID_APP_LANG_DETECT, 'en');
             assert.strictEqual(cnStr.SID_APP_LANG_DETECT, 'zh-CN');
             assert.strictEqual(twStr.SID_APP_LANG_DETECT, 'zh-TW');
-            assert.strictEqual(enStr.SID_ID7_COCKPIT_PLUS_CLUSTER_TITLE, 'Cluster', 'en_US.json must have English submenu titles');
-            assert.strictEqual(deStr.SID_ID7_COCKPIT_PLUS_CLUSTER_TITLE, 'Cluster', 'de_DE.json must fall back to English, not Chinese');
-            assert.notStrictEqual(cnStr.SID_ID7_COCKPIT_PLUS_CLUSTER_TITLE, 'Cluster', 'zh_CN.json must have Chinese submenu titles');
+            assert.strictEqual(enStr.SID_ID7_COCKPIT_PLUS_CLUSTER_TITLE, 'Bord', 'Emanuel Cluster: submenu titles in Romanian');
+            assert.strictEqual(deStr.SID_ID7_COCKPIT_PLUS_CLUSTER_TITLE, 'Bord');
+            assert.strictEqual(cnStr.SID_ID7_COCKPIT_PLUS_CLUSTER_TITLE, 'Bord');
             assert(fs.existsSync(path.join(distAppDir, 'source', 'javascript', 'kit', 'rhmi-strings.json')), 'rhmi-strings.json must be emitted for runtime submenu switching');
             const rtSpec = JSON.parse(fs.readFileSync(path.join(distAppDir, 'source', 'javascript', 'kit', 'app-spec.json'), 'utf8'));
             const wmSetting = rtSpec.settings.find((x) => x.key === 'widgetMedia');
-            assert.strictEqual(wmSetting.label, 'Right widget: Media playback', 'app-spec.json must retain canonical English keys');
+            assert.strictEqual(wmSetting.label, 'Widget dreapta: media', 'Emanuel Cluster: labels in Romanian');
         }
 
         // 4. Smooth Lyrics Marquee + titleSinceMs reset on lyric change (Item 5)

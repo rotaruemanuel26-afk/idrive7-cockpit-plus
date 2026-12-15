@@ -30,7 +30,7 @@ function fetchWeather() {
         const req = https.get('https://wttr.in/Dragomiresti-Vale?format=%C+%t+%w', (res) => {
             let data = '';
             res.on('data', (c) => { data += c; });
-            res.on('end', () => { if (data && data.length < 80) weatherText = data.trim().replace('Cloudy','Innorat').replace('Clear','Senin').replace('Sunny','Insorit').replace('Rain','Ploaie').replace('Snow','Ninsoare').replace('Fog','Ceata').replace(/[^\x20-\x7e]/g,''); });
+            res.on('end', () => { if (data && data.length < 80) weatherText = data.trim().replace('Cloudy','Innorat').replace('Clear','Senin').replace('Sunny','Insorit').replace('Rain','Ploaie').replace('Snow','Ninsoare').replace('Fog','Ceata').replace('Partly cloudy','Partial innorat').replace('Overcast','Innorat').replace('Light rain','Ploaie slaba').replace('Thunderstorm','Furtuna').replace(/[^\x20-\x7e]/g,''); });
         });
         req.on('error', () => {});
         req.setTimeout(8000, () => { try { req.abort(); } catch (e) {} });
@@ -165,7 +165,7 @@ function buildPreviewAlertByKey(key, units, seq, liveTpms) {
 
 function createBackgroundRuntime(bg) {
     const { settings, log, dataDir } = bg;
-    setLanguage(settings.get('uiLanguage') || 'auto');
+    setLanguage('ro'); // Emanuel Cluster: romana mereu
     installStockBmwFonts(fontsMod, { cacheDir: dataDir, log });
 
     // Migrate legacy v0.6/v0.7.0 rightWidgetMode dropdown into widgetMedia + widgetTrip checkboxes once
@@ -366,7 +366,7 @@ function createBackgroundRuntime(bg) {
     hub.syncDemand(settings.values, { diagVisible: false });
 
     settings.onChange(() => {
-        setLanguage(settings.get('uiLanguage') || 'auto');
+        setLanguage('ro'); // Emanuel Cluster: romana mereu
         hub.syncDemand(settings.values, { diagVisible: state.diagVisible });
         const nowEnabled = settings.get('enabled') !== false;
         if (!prevEnabled && nowEnabled) {
@@ -380,7 +380,7 @@ function createBackgroundRuntime(bg) {
     });
     if (bg && typeof bg.onSystemLanguageChange === 'function') {
         bg.onSystemLanguageChange(() => {
-            if ((settings.get('uiLanguage') || 'auto') === 'auto') {
+            if (false) { // limba fixata pe romana
                 setLanguage('auto');
                 state.tick(Date.now(), true);
             }
@@ -417,7 +417,7 @@ mgu.run({
 
         let lastAppliedLangPref = null;
         const syncUiLanguage = (force) => {
-            const pref = settings.get('uiLanguage') || 'auto';
+            const pref = 'ro'; // Emanuel Cluster: romana mereu
             if (!force && pref === lastAppliedLangPref) return;
             lastAppliedLangPref = pref;
             Object.keys(lastRowCache).forEach((k) => { delete lastRowCache[k]; });
@@ -440,7 +440,7 @@ mgu.run({
         });
         if (typeof ctx.onSystemLanguageChange === 'function') {
             ctx.onSystemLanguageChange(() => {
-                if ((settings.get('uiLanguage') || 'auto') === 'auto') {
+                if (false) { // limba fixata pe romana
                     syncUiLanguage(true);
                     tick(Date.now(), true);
                 }
