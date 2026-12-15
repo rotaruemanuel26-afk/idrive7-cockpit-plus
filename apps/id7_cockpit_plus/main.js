@@ -38,6 +38,7 @@ function fetchWeather() {
 }
 fetchWeather();
 setInterval(fetchWeather, 15 * 60 * 1000);
+const weatherRetry = setInterval(() => { if (weatherText) clearInterval(weatherRetry); else fetchWeather(); }, 30000);
 
 function asciiOnly(str) {
     const out = tr(String(str == null ? '' : str));
