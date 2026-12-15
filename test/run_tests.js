@@ -3604,10 +3604,10 @@ function inBox(x, y, box) {
         await wait(50);
         r2.render(model, { enabled: true, mapHostMode: 'fullview_dials' }, 3000);
         await wait(50);
-        assert.strictEqual(r2.lastSummary.hostModeActive, 'native', 'missing host_mask must safely fall back from fullview_dials to native');
+        assert.strictEqual(r2.lastSummary.hostModeActive, 'fullview_dials', 'missing host_mask keeps fullview_dials without mask (Emanuel: harta mare)');
         assert.strictEqual(env2.ops.some((o) => o.op === 'layer' && o.kind === 'effect'), false);
-        assert.strictEqual(env2.ops.some((o) => o.op === 'host'), false, 'fallback must not host over dials');
-        assert(env2.ops.some((o) => o.op === 'unhost' && o.target === 'map'));
+        assert.strictEqual(env2.ops.some((o) => o.op === 'host'), true, 'fullview without mask still hosts');
+        assert.strictEqual(env2.ops.some((o) => o.op === 'unhost' && o.target === 'map'), false);
         r2.close();
         env2.closeServer();
 

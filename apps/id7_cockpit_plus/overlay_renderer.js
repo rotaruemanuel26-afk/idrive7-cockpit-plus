@@ -1180,7 +1180,7 @@ class OverlayRenderer {
             ? 'native'
             : ((mode === 'center_panel' || mode === 'center') ? 'center_panel' : 'fullview_dials');
         this.userMapMode = cleanMode;
-        const canShaderHost = Boolean(panelAllowed) && (!this.ready || this.crHostMask);
+        const canShaderHost = Boolean(panelAllowed);
         let effectiveMode = 'native';
         let maskModeNum = 0;
         if (canShaderHost && cleanMode === 'fullview_dials') {
