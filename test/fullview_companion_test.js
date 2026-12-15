@@ -471,7 +471,7 @@ function testOverlayRendererFullviewMapHost() {
   const lastHost = calls.hosts[calls.hosts.length - 1];
   assert.strictEqual(lastHost.into, 'panel');
   assert.deepStrictEqual(lastHost.opts, {
-    target: 'map', x: 144, y: 76, w: 1632, h: 540, src_x: 0, src_y: 50, src_w: 1088, src_h: 360, shown: 1, mask_mode: 1, mask_feather: 52
+    target: 'map', x: 470, y: 76, w: 980, h: 540, src_x: 218, src_y: 50, src_w: 652, src_h: 360, shown: 1, mask_mode: 1, mask_feather: 52
   });
   assert.strictEqual(calls.effects.length, 0, 'video-shader cutout must NOT create any separate effect layer');
   assert.strictEqual(r.lastSummary.bezelMaskMode, 'dials');

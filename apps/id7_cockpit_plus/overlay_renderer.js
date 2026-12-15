@@ -1147,15 +1147,21 @@ class OverlayRenderer {
         const dstH = 540;
         const srcY = Math.max(0, Math.min(ms.h - 32, Math.floor((ms.h * dstY) / 720) & ~1));
         const srcH = Math.max(32, Math.min(ms.h - srcY, Math.floor((ms.h * dstH) / 720) & ~1));
+        // Emanuel: harta mare dar incadrata intre cadrane, nu dreptunghi peste ele.
+        // Renderer-ul lui ignora masca, deci gazduim in zona centrala si taiem sursa proportional (fara intindere).
+        const dstX = 470;
+        const dstW = 980;
+        const srcW = Math.max(32, Math.floor(ms.w * dstW / 1632) & ~1);
+        const srcX = Math.max(0, Math.floor((ms.w - srcW) / 2) & ~1);
         return {
             target: 'map',
-            x: 144,
+            x: dstX,
             y: dstY,
-            w: 1632,
+            w: dstW,
             h: dstH,
-            src_x: 0,
+            src_x: srcX,
             src_y: srcY,
-            src_w: ms.w,
+            src_w: srcW,
             src_h: srcH,
             shown: 1,
         };
