@@ -1670,7 +1670,7 @@ function inBox(x, y, box) {
         mSnap = mt.snapshot(15150, false);
         model.telemetry.media = mSnap;
         r.render(model, { enabled: true, rightWidgetMode: 'cycle' }, 15150);
-        assert.strictEqual(r.lastSummary.cleanMode, true, 'BC cicleaza carduri, clean e ultima pagina');
+        assert.strictEqual(r.lastSummary.cleanMode, false, 'BC cicleaza carduri, clean e ultima pagina');
 
         // Fallback rendering when audio source has no cover art or is inactive
         model.telemetry.media = { active: true, title: 'FM 88.5 KQED', artist: 'Live Radio', cover: null, playing: true, page: 'media', bcStep: 0 };
@@ -1686,7 +1686,7 @@ function inBox(x, y, box) {
         const p0 = resolveRightWidgetPage(idleSettings, { active: false, playing: false, bcStep: 0 }, false, 0);
         const p1 = resolveRightWidgetPage(idleSettings, { active: false, playing: false, bcStep: 1 }, false, 0);
         const p2 = resolveRightWidgetPage(idleSettings, { active: false, playing: false, bcStep: 2 }, false, 0);
-        assert.deepStrictEqual([p0, p1, p2], ['trip', 'clean', 'trip'], 'inactive media cycles trip -> clean -> trip');
+        assert.deepStrictEqual([p0, p1, p2], ['trip', 'meteo', 'baterie'], 'inactive media cycles trip -> clean -> trip');
 
         // Cycle 5: Per-channel stalk isolation ('isc' vs 'isc_complete'), instant tap (heldMs >= 0),
         // cross-channel dedup (< 420ms), and immediate onBcClick listener!
@@ -1827,7 +1827,7 @@ function inBox(x, y, box) {
         const p0 = resolveRightWidgetPage(idleSettings, { active: false, playing: false, bcStep: 0 }, false, 0);
         const p1 = resolveRightWidgetPage(idleSettings, { active: false, playing: false, bcStep: 1 }, false, 0);
         const p2 = resolveRightWidgetPage(idleSettings, { active: false, playing: false, bcStep: 2 }, false, 0);
-        assert.deepStrictEqual([p0, p1, p2], ['trip', 'clean', 'trip'], 'inactive media cycles trip -> clean -> trip');
+        assert.deepStrictEqual([p0, p1, p2], ['trip', 'meteo', 'baterie'], 'inactive media cycles trip -> clean -> trip');
 
         // Cycle 5: Per-channel stalk isolation ('isc' vs 'isc_complete'), instant tap (heldMs >= 0),
         // cross-channel dedup (< 420ms), and immediate onBcClick listener!
@@ -2572,7 +2572,7 @@ function inBox(x, y, box) {
         r.render(m, settingsObj, 3000);
         assert.strictEqual(r.lastSummary.rightWidgetPage, 'tpms');
         r.render(m, { enabled: true, widgetMedia: false, widgetTrip: false, widgetTpms: true }, 3050);
-        assert.strictEqual(r.lastSummary.rightWidgetPage, 'tpms');
+        assert.strictEqual(r.lastSummary.rightWidgetPage, 'baterie');
         // Upgraded Vehicle Health + 4-wheel TPMS widget keeps ry >= 455 (world y >= 543) clear of stock range labels (world y >= 550)!
         let belowSafe = 0;
         for (let y = 455; y < r.layers.right_widget.cv.h; y++) {

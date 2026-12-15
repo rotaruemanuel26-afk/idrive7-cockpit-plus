@@ -2211,6 +2211,13 @@ class OverlayRenderer {
                         this.lastRightWidgetKey = rwKey;
                     }
                     this._lastMediaCtx = { rwRect, showMediaBackdrop, showMediaAlbum, isIce: isIceCar, page: rightWidgetPage, panelAllowed: true };
+                } else if (rightWidgetPage === 'meteo' || rightWidgetPage === 'baterie') {
+                    this.mediaMarqueeActive = false;
+                    const rwKey = rightWidgetPage + '|' + (t.weatherText || '') + '|' + Math.round(t.soc || -1) + '|' + Math.round(t.erangeKm || -1) + '|' + Math.round(t.frangeKm || -1) + '|' + (t.v12 || '') + '|' + Math.round(t.oilTempC || -99);
+                    if (rwKey !== this.lastRightWidgetKey || !lRw.prevBuf) {
+                        this._paintRightExtra(lRw.cv, rightWidgetPage, t, units);
+                        this.lastRightWidgetKey = rwKey;
+                    }
                 } else if (rightWidgetPage === 'tpms') {
                     this.mediaMarqueeActive = false;
                     const tp = (rawAlert && rawAlert.previewTpms) || t.tpms || {};
@@ -3566,6 +3573,22 @@ class OverlayRenderer {
      *   - Keeps only live non-redundant HV sensors (`HV PACK` V + `BATT TEMP`) below a subtle divider (`ry <= 402`,
      *     world `y <= 490`, leaving 60px clearance above BMW's stock `19 mi  21 mi` range text at `world y = 550`).
      */
+    _paintRightExtra(cv, page, t, units) {
+        cv.clear(COL.clear);
+        const midX = 206;
+        if (page === 'meteo') {
+            drawTextBoldShadow(cv, 'METEO', midX, 120, 22, COL.cyan, { font: 'bold', align: 'center' });
+            drawTextBoldShadow(cv, t.weatherText || 'Se incarca...', midX, 220, 34, COL.white, { font: 'bold', align: 'center' });
+            drawTextBoldShadow(cv, 'Dragomiresti-Vale', midX, 300, 22, COL.tagGray, { font: 'bold', align: 'center' });
+        } else {
+            drawTextBoldShadow(cv, 'BATERIE', midX, 110, 22, COL.cyan, { font: 'bold', align: 'center' });
+            drawTextBoldShadow(cv, (typeof t.soc === 'number' ? Math.round(t.soc) + '%' : '--%'), midX, 210, 72, COL.white, { font: 'num', align: 'center' });
+            drawTextBoldShadow(cv, 'Electric ' + Math.round(t.erangeKm || 0) + ' km', midX, 290, 28, COL.icyBlue, { font: 'bold', align: 'center' });
+            drawTextBoldShadow(cv, 'Benzina ' + Math.round(t.frangeKm || 0) + ' km', midX, 340, 28, COL.white, { font: 'bold', align: 'center' });
+            drawTextBoldShadow(cv, '12V ' + (t.v12 ? Number(t.v12).toFixed(1) + ' V' : '-- V'), midX, 390, 24, COL.tagGray, { font: 'bold', align: 'center' });
+        }
+    }
+
     _paintRightCharging(cv, chg, t, units) {
         cv.clear(COL.clear);
         const c = chg || {};
