@@ -1185,7 +1185,7 @@ class OverlayRenderer {
         let maskModeNum = 0;
         if (canShaderHost && cleanMode === 'fullview_dials') {
             effectiveMode = 'fullview_dials';
-            maskModeNum = this.crHostMask ? 1 : 0;
+            maskModeNum = 1; // Emanuel: masca de contur mereu, altfel harta e dreptunghi peste cadrane
         }
         this.hostModeActive = effectiveMode;
 
