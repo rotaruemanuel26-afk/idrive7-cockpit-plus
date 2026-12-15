@@ -3489,7 +3489,7 @@ function inBox(x, y, box) {
         assert(hostOps1.length >= 1, 'fullview_dials must host map on panel');
         const lastHost1 = hostOps1[hostOps1.length - 1];
         assert.deepStrictEqual({ into: lastHost1.into, x: lastHost1.x, y: lastHost1.y, w: lastHost1.w, h: lastHost1.h, mask_mode: lastHost1.mask_mode, mask_feather: lastHost1.mask_feather }, {
-            into: 'panel', x: 470, y: 76, w: 980, h: 540, mask_mode: 1, mask_feather: 52,
+            into: 'panel', x: 144, y: 76, w: 1632, h: 540, mask_mode: 1, mask_feather: 52,
         });
         assert.strictEqual(env1.ops.some((o) => o.op === 'layer' && o.kind === 'effect'), false, 'must NEVER create separate effect mask layer');
         assert.strictEqual(r1.lastSummary.bezelMaskMode, 'dials');
@@ -3602,10 +3602,10 @@ function inBox(x, y, box) {
         await wait(50);
         r2.render(model, { enabled: true, mapHostMode: 'fullview_dials' }, 3000);
         await wait(50);
-        assert.strictEqual(r2.lastSummary.hostModeActive, 'fullview_dials', 'missing host_mask keeps fullview_dials without mask (Emanuel: harta mare)');
+        assert.strictEqual(r2.lastSummary.hostModeActive, 'native', 'missing host_mask falls back to native framed map');
         assert.strictEqual(env2.ops.some((o) => o.op === 'layer' && o.kind === 'effect'), false);
-        assert.strictEqual(env2.ops.some((o) => o.op === 'host'), true, 'fullview without mask still hosts');
-        assert.strictEqual(env2.ops.some((o) => o.op === 'unhost' && o.target === 'map'), false);
+        assert.strictEqual(env2.ops.some((o) => o.op === 'host'), false);
+        assert(env2.ops.some((o) => o.op === 'unhost' && o.target === 'map'));
         r2.close();
         env2.closeServer();
 

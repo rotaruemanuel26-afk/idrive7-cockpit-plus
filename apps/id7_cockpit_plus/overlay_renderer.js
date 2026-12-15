@@ -1149,8 +1149,8 @@ class OverlayRenderer {
         const srcH = Math.max(32, Math.min(ms.h - srcY, Math.floor((ms.h * dstH) / 720) & ~1));
         // Emanuel: harta mare dar incadrata intre cadrane, nu dreptunghi peste ele.
         // Renderer-ul lui ignora masca, deci gazduim in zona centrala si taiem sursa proportional (fara intindere).
-        const dstX = 470;
-        const dstW = 980;
+        const dstX = 144;
+        const dstW = 1632;
         const srcW = Math.max(32, Math.floor(ms.w * dstW / 1632) & ~1);
         const srcX = Math.max(0, Math.floor((ms.w - srcW) / 2) & ~1);
         return {
@@ -1186,12 +1186,12 @@ class OverlayRenderer {
             ? 'native'
             : ((mode === 'center_panel' || mode === 'center') ? 'center_panel' : 'fullview_dials');
         this.userMapMode = cleanMode;
-        const canShaderHost = Boolean(panelAllowed);
+        const canShaderHost = Boolean(panelAllowed) && (!this.ready || this.crHostMask); // revenire la incadrarea buna
         let effectiveMode = 'native';
         let maskModeNum = 0;
         if (canShaderHost && cleanMode === 'fullview_dials') {
             effectiveMode = 'fullview_dials';
-            maskModeNum = 1; // Emanuel: masca de contur mereu, altfel harta e dreptunghi peste cadrane
+            maskModeNum = this.crHostMask ? 1 : 0;
         }
         this.hostModeActive = effectiveMode;
 
