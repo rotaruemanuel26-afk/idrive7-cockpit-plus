@@ -26,11 +26,11 @@ const weatherBootAt = Date.now();
 let weatherAt = 0;
 function fetchWeather() {
     try {
-        const https = require('https');
-        const req = https.get('https://wttr.in/Dragomiresti-Vale?format=%C+%t+%w', (res) => {
+        const http = require('http');
+        const req = http.get('http://wttr.in/Dragomiresti-Vale?format=%C+%t+%w&m', (res) => {
             let data = '';
             res.on('data', (c) => { data += c; });
-            res.on('end', () => { if (data && data.length < 80) weatherText = data.trim().replace('Cloudy','Innorat').replace('Clear','Senin').replace('Sunny','Insorit').replace('Rain','Ploaie').replace('Snow','Ninsoare').replace('Fog','Ceata').replace('Partly cloudy','Partial innorat').replace('Overcast','Innorat').replace('Light rain','Ploaie slaba').replace('Thunderstorm','Furtuna').replace(/[^\x20-\x7e]/g,''); });
+            res.on('end', () => { if (data && data.length < 120 && data.indexOf('<') < 0) weatherText = data.trim().replace('Cloudy','Innorat').replace('Clear','Senin').replace('Sunny','Insorit').replace('Rain','Ploaie').replace('Snow','Ninsoare').replace('Fog','Ceata').replace('Partly cloudy','Partial innorat').replace('Overcast','Innorat').replace('Light rain','Ploaie slaba').replace('Thunderstorm','Furtuna').replace(/[^\x20-\x7e]/g,''); });
         });
         req.on('error', () => {});
         req.setTimeout(8000, () => { try { req.abort(); } catch (e) {} });
