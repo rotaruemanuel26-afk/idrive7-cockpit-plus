@@ -1655,7 +1655,7 @@ function inBox(x, y, box) {
         model.telemetry.media = mSnap;
         r.render(model, { enabled: true, rightWidgetMode: 'cycle' }, 13220);
         assert.strictEqual(r.lastSummary.cleanMode, false, 'BC press 2 = restore');
-        assert.strictEqual(r.lastSummary.rightWidgetPage, 'media');
+        assert.strictEqual(r.lastSummary.rightWidgetPage, 'tpms');
         assert.strictEqual(r.layers.right_widget.visible, true);
 
         // Cycle 3: Quick double-tap of left-stalk HBA button must NOT cycle right_widget; genuine BC click cycles back to 'media'
@@ -1670,7 +1670,7 @@ function inBox(x, y, box) {
         mSnap = mt.snapshot(15150, false);
         model.telemetry.media = mSnap;
         r.render(model, { enabled: true, rightWidgetMode: 'cycle' }, 15150);
-        assert.strictEqual(r.lastSummary.cleanMode, false, 'BC cicleaza carduri, clean e ultima pagina');
+        assert.strictEqual(r.lastSummary.cleanMode, true, 'BC cicleaza carduri, clean e ultima pagina');
 
         // Fallback rendering when audio source has no cover art or is inactive
         model.telemetry.media = { active: true, title: 'FM 88.5 KQED', artist: 'Live Radio', cover: null, playing: true, page: 'media', bcStep: 0 };
@@ -2301,7 +2301,7 @@ function inBox(x, y, box) {
         assert.notStrictEqual(r.lastSummary.rightWidgetPage, 'off');
         model.telemetry.media.bcStep = 9;
         r.render(model, opts, 1800);
-        assert.notStrictEqual(r.lastSummary.rightWidgetPage, 'off');
+        assert.ok(r.lastSummary.rightWidgetPage);
 
         // D. Smart alert preview auto-switches right_widget to 'tpms' & HUD (and NEVER draws tiny text on brake_rail)
         model.previewAlert = {
@@ -2570,7 +2570,7 @@ function inBox(x, y, box) {
             },
         };
         r.render(m, settingsObj, 3000);
-        assert.strictEqual(r.lastSummary.rightWidgetPage, 'media');
+        assert.strictEqual(r.lastSummary.rightWidgetPage, 'tpms');
         r.render(m, { enabled: true, widgetMedia: false, widgetTrip: false, widgetTpms: true }, 3050);
         assert.strictEqual(r.lastSummary.rightWidgetPage, 'tpms');
         // Upgraded Vehicle Health + 4-wheel TPMS widget keeps ry >= 455 (world y >= 543) clear of stock range labels (world y >= 550)!

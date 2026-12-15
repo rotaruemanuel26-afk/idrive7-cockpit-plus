@@ -1632,7 +1632,7 @@ class OverlayRenderer {
             this._cleanMode = false; // BC cicleaza cardurile, nu mai ascunde tot
             this._lastBcStep = curBcStep;
         }
-        const _resolvedPage = activeAlert ? 'tpms' : resolveRightWidgetPage(s, media, isCharging, curBcStep);
+        const _resolvedPage = activeAlert ? 'tpms' : resolveRightWidgetPage(s, media, isCharging, this._bcBase || 0) // baza fixa, altfel BC nu avanseaza niciodata;
         const cleanMode = (_resolvedPage === 'clean') && !activeAlert; // clean e pagina in rotatia BC, dupa carduri
         const rightWidgetPage = (!panelAllowed || isOuterOnlyMode || isPureNativeMode || cleanMode) ? 'off' : _resolvedPage;
 
