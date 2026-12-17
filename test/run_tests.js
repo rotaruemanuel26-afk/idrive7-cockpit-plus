@@ -4952,6 +4952,61 @@ function inBox(x, y, box) {
         fs.rmSync(tmpEffD, { recursive: true, force: true });
     });
 
+    await test('v0.9.56: BC sentinel values (409.3 l/100km, 409 km/h, 65533 km, 9607 min) never reach cards; ORA clock uses car offset; simple ROTI card out of BC cycle', () => {
+        const sig = require(path.join(APP_DIR, 'signals'));
+        // Exact values from Emanuel's car photos 2026-12-17 07:08-07:10 EET
+        assert.strictEqual(sig.isBcSentinelRaw(4093), true, '0xFFD must be sentinel');
+        assert.strictEqual(sig.saneBcFuelL100(409.3), null);
+        assert.strictEqual(sig.saneBcAvgSpeedKmh(409), null);
+        assert.strictEqual(sig.saneBcDistKm(65533), null);
+        assert.strictEqual(sig.saneBcTripMinutes(9607), null);
+        assert.strictEqual(sig.bcToL100(409.3, 1), null, '4093 digit must not become 409.3 l/100km');
+        // Legit values still pass
+        assert.strictEqual(sig.saneBcFuelL100(7.2), 7.2);
+        assert.strictEqual(sig.saneBcAvgSpeedKmh(52), 52);
+        assert.strictEqual(sig.saneBcDistKm(34.2), 34.2);
+        assert.strictEqual(sig.saneBcTripMinutes(39), 39);
+        // ResetLogic entry carrying the bogus car values decodes to nulls, not digits
+        const bad = sig.decodeResetLogicData({
+            activeResetLogic: 4,
+            bcData3: [{
+                resetOption: 4,
+                consumptionCombustionAverageDigit: 4093,
+                counterDistanceEDrive: 0,
+                counterDistance: 655330,
+                speedAverage: 4093,
+                drivingTime: { hour: 160, minute: 7 },
+            }],
+        }, unitsMod.METRIC_PRESET);
+        assert.strictEqual(bad.avgFuelL100, null, 'sentinel consumption -> null');
+        assert.strictEqual(bad.tripDistKm, null, '65533.0 km -> null');
+        assert.strictEqual(bad.avgSpeedKmh, null, '409 km/h avg -> null');
+        assert.strictEqual(bad.tripMinutes, null, '9607 min -> null');
+        // Clock: 2026-12-17 05:08 UTC = 07:08 Bucharest winter; car offset wins, fallback agrees
+        const ov = require(path.join(APP_DIR, 'overlay_renderer'));
+        const winterUtc = Date.UTC(2026, 11, 17, 5, 8, 0);
+        const cpCar = ov.carClockParts(winterUtc, 120);
+        assert.deepStrictEqual([cpCar.hh, cpCar.mm, cpCar.day, cpCar.month, cpCar.year], ['07', '08', 17, 12, 2026]);
+        const cpFb = ov.carClockParts(winterUtc, null);
+        assert.deepStrictEqual([cpFb.hh, cpFb.mm, cpFb.offsetMin], ['07', '08', 120], 'Bucharest winter fallback +2');
+        const summerUtc = Date.UTC(2026, 6, 17, 4, 8, 0);
+        const cpSummer = ov.carClockParts(summerUtc, null);
+        assert.deepStrictEqual([cpSummer.hh, cpSummer.mm, cpSummer.offsetMin], ['07', '08', 180], 'Bucharest summer fallback +3 (DST)');
+        // BC cycle: simple 'roti' removed, detailed 'tpms' and 'clean' kept
+        const mt = require(path.join(APP_DIR, 'media_tracker'));
+        assert.strictEqual(mt.PAGES.indexOf('roti'), -1, 'simple ROTI BAR card removed from PAGES');
+        assert.ok(mt.PAGES.indexOf('tpms') >= 0, 'detailed wheels (tpms) kept');
+        assert.ok(mt.PAGES.indexOf('clean') >= 0, 'clean kept');
+        const seen = [];
+        for (let i = 0; i < 24; i++) {
+            seen.push(mt.resolveRightWidgetPage({ widgetMedia: true, widgetTrip: true, widgetTpms: true },
+                { active: true, bcStep: i }, false, 0));
+        }
+        assert.strictEqual(seen.indexOf('roti'), -1, 'roti never appears in BC cycle');
+        assert.ok(seen.indexOf('tpms') >= 0 && seen.indexOf('clean') >= 0 && seen.indexOf('consum') >= 0 &&
+            seen.indexOf('tripdetaliu') >= 0 && seen.indexOf('ora') >= 0, 'other cards + clean still cycle');
+    });
+
     console.log('\nAll ' + passed + ' tests passed.');
     process.exit(0);
 })().catch((err) => {

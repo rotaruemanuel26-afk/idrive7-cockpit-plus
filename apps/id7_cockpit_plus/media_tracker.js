@@ -13,7 +13,7 @@ const { foldAscii } = require('./hud_nav_renderer');
 const COVER_SIDE = 176;
 const META_KEYS = { 3: 'TITLE', 5: 'ARTIST', 7: 'ALBUM', 9: 'ALBUM_ARTIST', 16: 'COVER_FILE', 17: 'COVER_FILE', 18: 'COVER_ART', 32: 'PERFORMER', 40: 'EPISODE', 47: 'SERIES' };
 const ITEM_TYPES = { 0: 'UNDEFINED', 1: 'ARTIST', 2: 'ALBUM', 3: 'TITLE', ARTIST: 'ARTIST', ALBUM: 'ALBUM', TITLE: 'TITLE', TRACK: 'TITLE', SONG: 'TITLE', UNDEFINED: 'UNDEFINED' };
-const PAGES = ['media', 'trip', 'tpms', 'meteo', 'baterie', 'motor', 'consum', 'putere', 'habitaclu', 'incarcare', 'autonomie', 'bateriemare', 'tripdetaliu', 'recuperare', 'roti', 'ora', 'clean']; // clean = functie in plus, dupa carduri
+const PAGES = ['media', 'trip', 'tpms', 'meteo', 'baterie', 'motor', 'consum', 'putere', 'habitaclu', 'incarcare', 'autonomie', 'bateriemare', 'tripdetaliu', 'recuperare', 'ora', 'clean']; // clean = functie in plus, dupa carduri; 'roti' simplu scos 2026-12-17 (informatie dublata), detaliat 'tpms' ramane
 const BOLD_OPTS = { font: 'bold' };
 
 function isObj(v) { return Boolean(v && typeof v === 'object' && !Array.isArray(v)); }
@@ -1736,7 +1736,7 @@ function resolveRightWidgetPage(settingsObj, media, isCharging, bcBase) {
     if (allowMedia) enabled.push('media');
     if (allowTrip) enabled.push('trip');
     if (allowTpms) enabled.push('tpms');
-    if (enabled.length) { enabled.push('meteo','baterie','motor','consum','putere','habitaclu','incarcare','autonomie','bateriemare','tripdetaliu','recuperare','roti','ora'); }
+    if (enabled.length) { enabled.push('meteo','baterie','motor','consum','putere','habitaclu','incarcare','autonomie','bateriemare','tripdetaliu','recuperare','ora'); }
     if (!enabled.length) return 'off';
 
     const activeEnabled = (!isCharging && allowMedia && !(media && (media.active || media.everActive)) && enabled.length > 1)

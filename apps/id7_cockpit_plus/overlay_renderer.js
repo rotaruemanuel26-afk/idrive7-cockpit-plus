@@ -2211,7 +2211,7 @@ class OverlayRenderer {
                         this.lastRightWidgetKey = rwKey;
                     }
                     this._lastMediaCtx = { rwRect, showMediaBackdrop, showMediaAlbum, isIce: isIceCar, page: rightWidgetPage, panelAllowed: true };
-                } else if (['meteo','baterie','motor','consum','putere','habitaclu','incarcare','autonomie','bateriemare','tripdetaliu','recuperare','roti','ora'].indexOf(rightWidgetPage) >= 0) {
+                } else if (['meteo','baterie','motor','consum','putere','habitaclu','incarcare','autonomie','bateriemare','tripdetaliu','recuperare','ora'].indexOf(rightWidgetPage) >= 0) {
                     this.mediaMarqueeActive = false;
                     const rwKey = rightWidgetPage + '|' + (t.weatherText || '') + '|' + Math.round(t.soc || -1) + '|' + Math.round(t.erangeKm || -1) + '|' + Math.round(t.frangeKm || -1) + '|' + (t.v12 || '') + '|' + Math.round(t.oilTempC || -99) + '|' + Math.round(t.coolantTempC || -99) + '|' + Math.round(t.hvKw || 0) + '|' + Math.round(t.cabinTempC || -99) + '|' + Math.round((t.avgFuelL100 || 0) * 10) + '|' + Math.round(t.bcAvgSpeedKmh || -1);
                     if (rwKey !== this.lastRightWidgetKey || !lRw.prevBuf) {
@@ -3587,9 +3587,12 @@ class OverlayRenderer {
             drawTextBoldShadow(cv, 'Cutie ' + Math.round(t.gearboxOilC || 0) + ' C', midX, 340, 36, COL.white, { font: 'bold', align: 'center' });
         } else if (page === 'consum') {
             drawTextBoldShadow(cv, 'CONSUM', midX, 110, 22, COL.cyan, { font: 'bold', align: 'center' });
-            drawTextBoldShadow(cv, (t.avgFuelL100 ? Number(t.avgFuelL100).toFixed(1) : '--') + ' l/100km', midX, 220, 44, COL.white, { font: 'bold', align: 'center' });
-            drawTextBoldShadow(cv, 'Viteza medie ' + Math.round(t.bcAvgSpeedKmh || 0) + ' km/h', midX, 310, 28, COL.icyBlue, { font: 'bold', align: 'center' });
-            drawTextBoldShadow(cv, 'Electric ' + (t.bcEdriveKm ? Number(t.bcEdriveKm).toFixed(1) : '0') + ' km', midX, 370, 28, COL.white, { font: 'bold', align: 'center' });
+            const consumOk = (typeof t.avgFuelL100 === 'number' && isFinite(t.avgFuelL100) && t.avgFuelL100 > 0 && t.avgFuelL100 <= 50);
+            const avgSpdOk = (typeof t.bcAvgSpeedKmh === 'number' && isFinite(t.bcAvgSpeedKmh) && t.bcAvgSpeedKmh > 0 && t.bcAvgSpeedKmh <= 250);
+            const edriveOk = (typeof t.bcEdriveKm === 'number' && isFinite(t.bcEdriveKm) && t.bcEdriveKm >= 0 && t.bcEdriveKm < 65533);
+            drawTextBoldShadow(cv, (consumOk ? Number(t.avgFuelL100).toFixed(1) : '--') + ' l/100km', midX, 220, 44, COL.white, { font: 'bold', align: 'center' });
+            drawTextBoldShadow(cv, 'Viteza medie ' + (avgSpdOk ? Math.round(t.bcAvgSpeedKmh) : '--') + ' km/h', midX, 310, 28, COL.icyBlue, { font: 'bold', align: 'center' });
+            drawTextBoldShadow(cv, 'Electric ' + (edriveOk ? Number(t.bcEdriveKm).toFixed(1) : '--') + ' km', midX, 370, 28, COL.white, { font: 'bold', align: 'center' });
         } else if (page === 'putere') {
             drawTextBoldShadow(cv, 'PUTERE', midX, 110, 22, COL.cyan, { font: 'bold', align: 'center' });
             drawTextBoldShadow(cv, Math.round(t.hvKw || 0) + ' kW', midX, 240, 64, COL.white, { font: 'num', align: 'center' });
@@ -3613,8 +3616,11 @@ class OverlayRenderer {
             drawTextBoldShadow(cv, 'Temp ' + Math.round(t.battTempC || 0) + ' C', midX, 320, 32, COL.white, { font: 'bold', align: 'center' });
         } else if (page === 'tripdetaliu') {
             drawTextBoldShadow(cv, 'TRIP', midX, 110, 22, COL.cyan, { font: 'bold', align: 'center' });
-            drawTextBoldShadow(cv, (t.tripDistKm ? Number(t.tripDistKm).toFixed(1) : '0') + ' km', midX, 220, 52, COL.white, { font: 'num', align: 'center' });
-            drawTextBoldShadow(cv, Math.round(t.tripMinutes || 0) + ' min, medie ' + Math.round(t.bcAvgSpeedKmh || 0) + ' km/h', midX, 320, 26, COL.icyBlue, { font: 'bold', align: 'center' });
+            const tripDistOk = (typeof t.tripDistKm === 'number' && isFinite(t.tripDistKm) && t.tripDistKm >= 0 && t.tripDistKm < 65533);
+            const tripMinOk = (typeof t.tripMinutes === 'number' && isFinite(t.tripMinutes) && t.tripMinutes >= 0 && t.tripMinutes <= 4320);
+            const tripAvgOk = (typeof t.bcAvgSpeedKmh === 'number' && isFinite(t.bcAvgSpeedKmh) && t.bcAvgSpeedKmh > 0 && t.bcAvgSpeedKmh <= 250);
+            drawTextBoldShadow(cv, (tripDistOk ? Number(t.tripDistKm).toFixed(1) : '--') + ' km', midX, 220, 52, COL.white, { font: 'num', align: 'center' });
+            drawTextBoldShadow(cv, (tripMinOk ? Math.round(t.tripMinutes) : '--') + ' min, medie ' + (tripAvgOk ? Math.round(t.bcAvgSpeedKmh) : '--') + ' km/h', midX, 320, 26, COL.icyBlue, { font: 'bold', align: 'center' });
         } else if (page === 'recuperare') {
             drawTextBoldShadow(cv, 'RECUPERARE', midX, 110, 22, COL.cyan, { font: 'bold', align: 'center' });
             drawTextBoldShadow(cv, Math.round(t.regenRecoveryPct || 0) + '%', midX, 240, 64, COL.white, { font: 'num', align: 'center' });
@@ -3626,11 +3632,10 @@ class OverlayRenderer {
             drawTextBoldShadow(cv, 'FS ' + f('FL') + '   FD ' + f('FR'), midX, 220, 36, COL.white, { font: 'bold', align: 'center' });
             drawTextBoldShadow(cv, 'SS ' + f('RL') + '   SD ' + f('RR'), midX, 320, 36, COL.white, { font: 'bold', align: 'center' });
         } else if (page === 'ora') {
-            const d = new Date();
-            const hh = ('0' + d.getHours()).slice(-2), mm = ('0' + d.getMinutes()).slice(-2);
+            const cp = carClockParts(Date.now(), t.localClockOffsetMin);
             drawTextBoldShadow(cv, 'ORA', midX, 110, 22, COL.cyan, { font: 'bold', align: 'center' });
-            drawTextBoldShadow(cv, hh + ':' + mm, midX, 250, 80, COL.white, { font: 'num', align: 'center' });
-            drawTextBoldShadow(cv, d.getDate() + '.' + (d.getMonth() + 1) + '.' + d.getFullYear(), midX, 350, 30, COL.icyBlue, { font: 'bold', align: 'center' });
+            drawTextBoldShadow(cv, cp.hh + ':' + cp.mm, midX, 250, 80, COL.white, { font: 'num', align: 'center' });
+            drawTextBoldShadow(cv, cp.day + '.' + cp.month + '.' + cp.year, midX, 350, 30, COL.icyBlue, { font: 'bold', align: 'center' });
         } else {
             drawTextBoldShadow(cv, 'BATERIE', midX, 110, 22, COL.cyan, { font: 'bold', align: 'center' });
             drawTextBoldShadow(cv, (typeof t.soc === 'number' ? Math.round(t.soc) + '%' : '--%'), midX, 210, 72, COL.white, { font: 'num', align: 'center' });
@@ -4420,8 +4425,38 @@ function formatEfficiencyStatus(t, eff, profile, units) {
     return null;
 }
 
+/**
+ * Car clock for the ORA card (Emanuel car test 2026-12-17: card showed 05:08
+ * at 07:08 car time). The head-unit JS clock runs on UTC, so getHours() is
+ * wrong by the local offset. Use the car's own clock offset from telemetry
+ * (localClockOffsetMin, from Kombi/AutoTime signals); only if that is unknown
+ * fall back to Europe/Bucharest with the EU DST rule (+2 winter / +3 summer,
+ * switching last Sunday of March/October at 01:00 UTC).
+ */
+function bucharestOffsetMin(nowMs) {
+    const y = new Date(nowMs).getUTCFullYear();
+    const lastSunday0100Utc = (month) => {
+        const last = new Date(Date.UTC(y, month + 1, 0));
+        return Date.UTC(y, month, last.getUTCDate() - last.getUTCDay(), 1, 0, 0);
+    };
+    return (nowMs >= lastSunday0100Utc(2) && nowMs < lastSunday0100Utc(9)) ? 180 : 120;
+}
+function carClockParts(nowMs, offsetMin) {
+    const off = (typeof offsetMin === 'number' && isFinite(offsetMin) && offsetMin >= -720 && offsetMin <= 840)
+        ? offsetMin : bucharestOffsetMin(nowMs);
+    const d = new Date(nowMs + off * 60000);
+    const pad = (n) => ('0' + n).slice(-2);
+    return {
+        hh: pad(d.getUTCHours()), mm: pad(d.getUTCMinutes()),
+        day: d.getUTCDate(), month: d.getUTCMonth() + 1, year: d.getUTCFullYear(),
+        offsetMin: off,
+    };
+}
+
 module.exports = {
     OverlayRenderer,
+    bucharestOffsetMin,
+    carClockParts,
     inspectClusterSlotConfig,
     changes,
     resolveCornerRightMode,
